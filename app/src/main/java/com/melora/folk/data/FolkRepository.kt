@@ -2,11 +2,14 @@ package com.melora.folk.data
 
 import com.melora.folk.R
 import com.melora.folk.model.CulturalQuote
+import com.melora.folk.model.FeaturedArtist
+import com.melora.folk.model.FolkCategory
 import com.melora.folk.model.FolkFestival
 import com.melora.folk.model.FolkInstrument
 import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
 import com.melora.folk.model.InstrumentFamily
+import com.melora.folk.model.PopularState
 import com.melora.folk.model.QuizQuestion
 import com.melora.folk.model.RagaScale
 import com.melora.folk.model.RegionFilter
@@ -651,6 +654,156 @@ object FolkRepository {
             options = listOf("Manganiyar", "Santhali", "Giddha", "Kummi"),
             correctIndex = 0,
             explanation = "The Manganiyar musicians of western Rajasthan are famed guardians of the rich, circular-bodied Kamayacha."
+        )
+    )
+
+    val categories: List<FolkCategory> = listOf(
+        FolkCategory(
+            id = "cat_desert",
+            title = "Desert Ballads",
+            subtitle = "Maand & Sufi",
+            iconKey = "desert",
+            filterRegion = RegionFilter.WEST,
+            accentColor = SaffronOchre
+        ),
+        FolkCategory(
+            id = "cat_mystic",
+            title = "Mystic & Soul",
+            subtitle = "Baul & Bhakti",
+            iconKey = "mystic",
+            filterRegion = RegionFilter.EAST,
+            accentColor = IndigoLotuses
+        ),
+        FolkCategory(
+            id = "cat_devotional",
+            title = "Sacred Temple",
+            subtitle = "Sopana & Dawn",
+            iconKey = "temple",
+            filterRegion = RegionFilter.SOUTH,
+            accentColor = CrimsonKumkum
+        ),
+        FolkCategory(
+            id = "cat_dance",
+            title = "Festival Dance",
+            subtitle = "Garba & Lavani",
+            iconKey = "dance",
+            filterRegion = RegionFilter.WEST,
+            accentColor = TerracottaRose
+        ),
+        FolkCategory(
+            id = "cat_harvest",
+            title = "Harvest Beats",
+            subtitle = "Bhangra & Bihu",
+            iconKey = "harvest",
+            filterRegion = RegionFilter.NORTH,
+            accentColor = ForestSage
+        ),
+        FolkCategory(
+            id = "cat_epic",
+            title = "Storytelling",
+            subtitle = "Pandavani Epics",
+            iconKey = "story",
+            filterRegion = RegionFilter.CENTRAL,
+            accentColor = RoyalPurple
+        )
+    )
+
+    val popularStates: List<PopularState> = listOf(
+        PopularState(
+            id = "st_rajasthan",
+            stateName = "Rajasthan",
+            region = RegionFilter.WEST,
+            signatureStyle = "Maand • Manganiyar",
+            traditionsCount = "12 Styles",
+            photoRes = R.drawable.photo_rajasthan_perf
+        ),
+        PopularState(
+            id = "st_gujarat",
+            stateName = "Gujarat",
+            region = RegionFilter.WEST,
+            signatureStyle = "Garba • Dandiya Raas",
+            traditionsCount = "9 Styles",
+            photoRes = R.drawable.photo_garba_perf
+        ),
+        PopularState(
+            id = "st_bengal",
+            stateName = "West Bengal",
+            region = RegionFilter.EAST,
+            signatureStyle = "Baul • Bhatiali",
+            traditionsCount = "10 Styles",
+            photoRes = R.drawable.photo_bengal_baul_perf
+        ),
+        PopularState(
+            id = "st_tamilnadu",
+            stateName = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            signatureStyle = "Nadaswaram • Villu Paatu",
+            traditionsCount = "11 Styles",
+            photoRes = R.drawable.photo_south_nadaswaram_perf
+        ),
+        PopularState(
+            id = "st_punjab",
+            stateName = "Punjab",
+            region = RegionFilter.NORTH,
+            signatureStyle = "Bhangra • Jugni",
+            traditionsCount = "8 Styles",
+            photoRes = R.drawable.photo_punjab_dhol_perf
+        ),
+        PopularState(
+            id = "st_assam",
+            stateName = "Assam",
+            region = RegionFilter.NORTHEAST,
+            signatureStyle = "Rongali Bihu • Goalpariya",
+            traditionsCount = "7 Styles",
+            photoRes = R.drawable.photo_garba_perf
+        )
+    )
+
+    val featuredArtists: List<FeaturedArtist> = listOf(
+        FeaturedArtist(
+            id = "art_manganiyar",
+            name = "Ustad Anwar & Manganiyar Troupe",
+            state = "Jaisalmer, Rajasthan",
+            specialty = "Kamayacha & Desert Maand",
+            bio = "Fourth-generation desert storytellers keeping royal twilight ballads alive beneath sandstone arches.",
+            linkedTrackId = "tr_kesariya",
+            photoRes = R.drawable.photo_rajasthan_perf
+        ),
+        FeaturedArtist(
+            id = "art_baul",
+            name = "Kartik Das Baul",
+            state = "Santiniketan, West Bengal",
+            specialty = "Ektara & Mystic Baul",
+            bio = "Carries centuries-old river poetry and meditative single-string melodies across Bengal fairs.",
+            linkedTrackId = "tr_baul_river",
+            photoRes = R.drawable.photo_bengal_baul_perf
+        ),
+        FeaturedArtist(
+            id = "art_thanjavur",
+            name = "Thanjavur Vidwan Collective",
+            state = "Thanjavur, Tamil Nadu",
+            specialty = "Nadaswaram & Thavil",
+            bio = "Masters of radiant dawn ragas resonating through historic southern temple courtyards.",
+            linkedTrackId = "tr_temple_dawn",
+            photoRes = R.drawable.photo_south_nadaswaram_perf
+        ),
+        FeaturedArtist(
+            id = "art_doaba",
+            name = "Harpreet & Doaba Dhol Ensemble",
+            state = "Jalandhar, Punjab",
+            specialty = "Dhol, Algoza & Bhangra",
+            bio = "Brings harvest-night energy with thundering double-headed dhol swings and joyful boliyaan.",
+            linkedTrackId = "tr_punjab_harvest",
+            photoRes = R.drawable.photo_punjab_dhol_perf
+        ),
+        FeaturedArtist(
+            id = "art_saurashtra",
+            name = "Saurashtra Raas Mandali",
+            state = "Vadodara, Gujarat",
+            specialty = "Garba & Dandiya Raas",
+            bio = "Celebrated community ensemble leading concentric Navratri circles lit by earthen lamps.",
+            linkedTrackId = "tr_garba_circle",
+            photoRes = R.drawable.photo_garba_perf
         )
     )
 

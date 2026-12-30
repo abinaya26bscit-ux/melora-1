@@ -144,3 +144,35 @@ data class CulturalQuote(
     val attribution: String,
     val region: String
 )
+
+@Immutable
+data class FolkCategory(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val iconKey: String,
+    val filterRegion: RegionFilter? = null,
+    val keyword: String = "",
+    val accentColor: Color
+)
+
+@Immutable
+data class PopularState(
+    val id: String,
+    val stateName: String,
+    val region: RegionFilter,
+    val signatureStyle: String,
+    val traditionsCount: String,
+    @DrawableRes val photoRes: Int
+)
+
+@Immutable
+data class FeaturedArtist(
+    val id: String,
+    val name: String,
+    val state: String,
+    val specialty: String,
+    val bio: String,
+    val linkedTrackId: String,
+    @DrawableRes val photoRes: Int
+)

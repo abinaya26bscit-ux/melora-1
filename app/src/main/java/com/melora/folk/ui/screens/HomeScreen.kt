@@ -24,11 +24,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.FormatQuote
-import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Grass
+import androidx.compose.material.icons.filled.Landscape
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -43,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
@@ -52,8 +59,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.melora.folk.R
 import com.melora.folk.data.FolkRepository
+import com.melora.folk.model.FeaturedArtist
+import com.melora.folk.model.FolkCategory
 import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
+import com.melora.folk.model.PopularState
 import com.melora.folk.model.RegionFilter
 import com.melora.folk.ui.components.FolkTrackCard
 import com.melora.folk.ui.components.GoldBadge
@@ -64,7 +74,7 @@ import com.melora.folk.ui.theme.AntiqueGold
 import com.melora.folk.ui.theme.BrightGold
 import com.melora.folk.ui.theme.ChampagneGold
 import com.melora.folk.ui.theme.CreamCanvas
-import com.melora.folk.ui.theme.DeepAubergine
+import com.melora.folk.ui.theme.DeepGold
 import com.melora.folk.ui.theme.InkMutedOnDark
 import com.melora.folk.ui.theme.InkOnDark
 import com.melora.folk.ui.theme.InkPrimary
@@ -74,6 +84,7 @@ import com.melora.folk.ui.theme.RoyalPurple
 import com.melora.folk.ui.theme.SandBorder
 import com.melora.folk.ui.theme.VelvetNight
 import com.melora.folk.ui.theme.WarmAlabaster
+import java.util.Calendar
 
 @Composable
 fun HomeScreen(
@@ -89,11 +100,32 @@ fun HomeScreen(
     contentBottomPadding: PaddingValues
 ) {
     var selectedRegion by remember { mutableStateOf(RegionFilter.ALL) }
+    var selectedCategoryId by remember { mutableStateOf<String?>(null) }
+
+    val greeting = remember {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        when {
+            hour < 12 -> "Good Morning"
+            hour < 17 -> "Good Afternoon"
+            else -> "Good Evening"
+        }
+    }
+
     val filteredTracks = remember(selectedRegion) {
         if (selectedRegion == RegionFilter.ALL) FolkRepository.tracks
         else FolkRepository.tracks.filter { it.region == selectedRegion }
     }
     val dailyQuote = FolkRepository.quotes.first()
+
+    val liveMoments = remember {
+        listOf(
+            Triple("Desert Twilight • Jaisalmer", "Manganiyar Sarangi & Dholak", R.drawable.photo_rajasthan_perf to "tr_kesariya"),
+            Triple("Navratri Courtyard • Vadodara", "Garba & Dandiya Raas", R.drawable.photo_garba_perf to "tr_garba_circle"),
+            Triple("Sunrise Temple • Thanjavur", "Nadaswaram & Thavil", R.drawable.photo_south_nadaswaram_perf to "tr_temple_dawn"),
+            Triple("Harvest Beats • Punjab", "Dhol & Bhangra Rhythm", R.drawable.photo_punjab_dhol_perf to "tr_punjab_harvest"),
+            Triple("Riverbank Dusk • Bengal", "Soulful Baul Ektara", R.drawable.photo_bengal_baul_perf to "tr_baul_river")
+        )
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -101,11 +133,11 @@ fun HomeScreen(
             .background(CreamCanvas),
         contentPadding = PaddingValues(
             top = 12.dp,
-            bottom = contentBottomPadding.calculateBottomPadding() + 20.dp
+            bottom = contentBottomPadding.calculateBottomPadding() + 24.dp
         ),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+        verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
-        // Brand Header
+        // 1. Welcome Header & Brand Mark
         item {
             Row(
                 modifier = Modifier
@@ -114,12 +146,12 @@ fun HomeScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = "MELORA",
                             style = MaterialTheme.typography.headlineLarge.copy(
-                                letterSpacing = 2.4.sp,
+                                letterSpacing = 2.6.sp,
                                 fontWeight = FontWeight.Bold
                             ),
                             color = RoyalPurple
@@ -132,12 +164,17 @@ fun HomeScreen(
                                 .background(AntiqueGold)
                         )
                     }
+                    Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "Echoes of Indian Folk Music & Culture",
+                        text = "Namaste • $greeting, explore India’s folk soul",
                         style = MaterialTheme.typography.bodySmall,
-                        color = InkSecondary
+                        color = InkSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
+
+                Spacer(Modifier.width(8.dp))
 
                 Surface(
                     modifier = Modifier
@@ -153,7 +190,7 @@ fun HomeScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Quiz,
-                            contentDescription = "Cultural Quiz",
+                            contentDescription = "Heritage Quiz",
                             tint = RoyalPurple,
                             modifier = Modifier.size(16.dp)
                         )
@@ -168,63 +205,111 @@ fun HomeScreen(
             }
         }
 
-        // Featured Royal Purple & Gold Hero Card
+        // 2. Attractive Welcome Hero with Realistic Live Performance Photo
         item {
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
-                    .clip(RoundedCornerShape(26.dp))
+                    .clip(RoundedCornerShape(28.dp))
                     .clickable { onPlayTrack(FolkRepository.tracks.first()) },
-                shape = RoundedCornerShape(26.dp),
+                shape = RoundedCornerShape(28.dp),
                 color = VelvetNight,
-                border = BorderStroke(1.2.dp, AntiqueGold.copy(alpha = 0.6f)),
+                border = BorderStroke(1.3.dp, AntiqueGold.copy(alpha = 0.72f)),
                 shadowElevation = 10.dp
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(216.dp)
-                        .background(
-                            Brush.linearGradient(
-                                listOf(VelvetNight, RoyalPurple, DeepAubergine)
-                            )
-                        )
+                        .height(238.dp)
                 ) {
+                    Image(
+                        painter = painterResource(R.drawable.photo_rajasthan_perf),
+                        contentDescription = "Live Rajasthani folk musicians performing at twilight",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    // Rich Royal Purple Editorial Gradient Scrim
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(
+                                        VelvetNight.copy(alpha = 0.30f),
+                                        VelvetNight.copy(alpha = 0.62f),
+                                        VelvetNight.copy(alpha = 0.92f)
+                                    )
+                                )
+                            )
+                    )
                     MandalaOrnament(
                         modifier = Modifier
-                            .size(190.dp)
+                            .size(160.dp)
                             .align(Alignment.TopEnd)
-                            .offset(x = 52.dp, y = (-36).dp),
-                        color = BrightGold.copy(alpha = 0.22f),
+                            .offset(x = 42.dp, y = (-32).dp),
+                        color = BrightGold.copy(alpha = 0.25f),
                         spinning = isPlaying
                     )
 
                     Row(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .padding(20.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .align(Alignment.TopStart)
+                            .padding(18.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Column(modifier = Modifier.weight(1.25f)) {
-                            GoldBadge(text = "FEATURED SOUNDSCAPE", onDark = true)
-                            Spacer(Modifier.height(10.dp))
-                            Text(
-                                text = "Rhythms of the Sacred Land",
-                                style = MaterialTheme.typography.headlineMedium.copy(
-                                    lineHeight = 25.sp
-                                ),
-                                color = InkOnDark
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                text = "Desert Maand, Bengal Baul & temple melodies woven in living sound.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = InkMutedOnDark,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(Modifier.height(14.dp))
+                        GoldBadge(text = "WELCOME TO MELORA", onDark = true)
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = RoyalPurple.copy(alpha = 0.78f),
+                            border = BorderStroke(0.8.dp, BrightGold.copy(alpha = 0.5f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(BrightGold)
+                                )
+                                Spacer(Modifier.width(5.dp))
+                                Text(
+                                    text = "LIVE HERITAGE",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = InkOnDark
+                                )
+                            }
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(20.dp)
+                    ) {
+                        Text(
+                            text = "Voices of Every Soil,\nRhythms of Every Season",
+                            style = MaterialTheme.typography.headlineLarge.copy(
+                                fontSize = 23.sp,
+                                lineHeight = 29.sp
+                            ),
+                            color = InkOnDark
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "Step into India’s vibrant folk traditions — desert ballads, temple dawn ragas, harvest drums & mystic river songs.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = ChampagneGold.copy(alpha = 0.92f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(Modifier.height(14.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Surface(
                                 shape = RoundedCornerShape(50),
                                 color = BrightGold,
@@ -242,55 +327,80 @@ fun HomeScreen(
                                     )
                                     Spacer(Modifier.width(4.dp))
                                     Text(
-                                        text = "Listen Now",
+                                        text = "Start Listening",
                                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                                         color = VelvetNight
                                     )
                                 }
                             }
-                        }
-
-                        Spacer(Modifier.width(12.dp))
-
-                        Box(
-                            modifier = Modifier
-                                .size(116.dp)
-                                .clip(RoundedCornerShape(22.dp))
-                                .border(1.5.dp, BrightGold.copy(alpha = 0.7f), RoundedCornerShape(22.dp))
-                        ) {
-                            Image(
-                                painter = painterResource(R.drawable.hero_folk_banner),
-                                contentDescription = "Melora folk artwork",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize()
-                            )
+                            Surface(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .clickable(onClick = onOpenExplore),
+                                shape = RoundedCornerShape(50),
+                                color = InkOnDark.copy(alpha = 0.14f),
+                                border = BorderStroke(1.dp, ChampagneGold.copy(alpha = 0.55f))
+                            ) {
+                                Text(
+                                    text = "Explore Atlas",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = InkOnDark,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
+                                )
+                            }
                         }
                     }
                 }
             }
         }
 
-        // Quick Stats Strip
+        // 3. Indian Folk Music Categories (2-column modern grid)
         item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            Column(
+                modifier = Modifier.padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                QuickStatPill("10", "Folk Tracks", Modifier.weight(1f))
-                QuickStatPill("8", "Traditions", Modifier.weight(1f))
-                QuickStatPill("9", "Instruments", Modifier.weight(1f))
-                QuickStatPill("8", "Festivals", Modifier.weight(1f))
+                SectionHeader(
+                    title = "Folk Music Categories",
+                    subtitle = "Tap a style to discover matching melodies"
+                )
+
+                val rows = remember { FolkRepository.categories.chunked(2) }
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    rows.forEach { pair ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            pair.forEach { category ->
+                                val isSelected = selectedCategoryId == category.id
+                                FolkCategoryCard(
+                                    category = category,
+                                    selected = isSelected,
+                                    onClick = {
+                                        if (isSelected) {
+                                            selectedCategoryId = null
+                                            selectedRegion = RegionFilter.ALL
+                                        } else {
+                                            selectedCategoryId = category.id
+                                            selectedRegion = category.filterRegion ?: RegionFilter.ALL
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
 
-        // Horizontal Regional Traditions Showcase
+        // 4. Popular States (Realistic Photo Cards)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SectionHeader(
-                    title = "Regional Traditions",
-                    subtitle = "Stories, lineages & living heritage",
+                    title = "Popular States",
+                    subtitle = "Iconic musical landscapes across India",
                     actionLabel = "See All",
                     onAction = onOpenExplore,
                     modifier = Modifier.padding(horizontal = 20.dp)
@@ -300,17 +410,76 @@ fun HomeScreen(
                     contentPadding = PaddingValues(horizontal = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    items(FolkRepository.traditions.take(6), key = { it.id }) { tradition ->
-                        TraditionSpotlightCard(
-                            tradition = tradition,
-                            onClick = { onSelectTradition(tradition) }
+                    items(FolkRepository.popularStates, key = { it.id }) { state ->
+                        PopularStatePhotoCard(
+                            state = state,
+                            selected = selectedRegion == state.region && selectedCategoryId == null,
+                            onClick = {
+                                selectedCategoryId = null
+                                selectedRegion = if (selectedRegion == state.region) {
+                                    RegionFilter.ALL
+                                } else state.region
+                            }
                         )
                     }
                 }
             }
         }
 
-        // Cultural Spotlight Quote
+        // 5. Featured Artists (Realistic Portrait Spotlights)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                SectionHeader(
+                    title = "Featured Artists",
+                    subtitle = "Custodians carrying living folk lineages forward",
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    items(FolkRepository.featuredArtists, key = { it.id }) { artist ->
+                        FeaturedArtistCard(
+                            artist = artist,
+                            onListen = {
+                                FolkRepository.trackById(artist.linkedTrackId)?.let(onPlayTrack)
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
+        // 6. Live Performance Gallery (Realistic Documentary Photos)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                SectionHeader(
+                    title = "Live Performances",
+                    subtitle = "Authentic scenes from courtyards, temples & festivals",
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    items(liveMoments) { (title, subtitle, photoAndTrack) ->
+                        val (photoRes, trackId) = photoAndTrack
+                        LivePerformanceCard(
+                            title = title,
+                            subtitle = subtitle,
+                            photoRes = photoRes,
+                            onClick = {
+                                FolkRepository.trackById(trackId)?.let(onPlayTrack)
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
+        // 7. Cultural Note Quote
         item {
             Surface(
                 modifier = Modifier
@@ -318,7 +487,7 @@ fun HomeScreen(
                     .padding(horizontal = 20.dp),
                 shape = RoundedCornerShape(22.dp),
                 color = WarmAlabaster,
-                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.48f)),
                 shadowElevation = 2.dp
             ) {
                 Row(
@@ -366,12 +535,23 @@ fun HomeScreen(
             }
         }
 
-        // Region Filters & Playable Folk Tracks
+        // 8. Region Filters & Curated Playable Tracks
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SectionHeader(
                     title = "Curated Folk Tracks",
-                    subtitle = "Synthesized live with regional ragas & talas",
+                    subtitle = if (selectedRegion == RegionFilter.ALL) {
+                        "Synthesized live with regional ragas & talas"
+                    } else {
+                        "Showing ${selectedRegion.label} India melodies"
+                    },
+                    actionLabel = if (selectedRegion != RegionFilter.ALL) "Reset" else null,
+                    onAction = if (selectedRegion != RegionFilter.ALL) {
+                        {
+                            selectedRegion = RegionFilter.ALL
+                            selectedCategoryId = null
+                        }
+                    } else null,
                     modifier = Modifier.padding(horizontal = 20.dp)
                 )
 
@@ -383,7 +563,10 @@ fun HomeScreen(
                         MeloraFilterChip(
                             label = region.label,
                             selected = selectedRegion == region,
-                            onClick = { selectedRegion = region }
+                            onClick = {
+                                selectedCategoryId = null
+                                selectedRegion = region
+                            }
                         )
                     }
                 }
@@ -405,111 +588,312 @@ fun HomeScreen(
 }
 
 @Composable
-private fun QuickStatPill(value: String, label: String, modifier: Modifier = Modifier) {
+private fun FolkCategoryCard(
+    category: FolkCategory,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val icon: ImageVector = when (category.iconKey) {
+        "desert" -> Icons.Filled.Landscape
+        "mystic" -> Icons.Filled.SelfImprovement
+        "temple" -> Icons.Filled.AccountBalance
+        "dance" -> Icons.Filled.Celebration
+        "harvest" -> Icons.Filled.Grass
+        else -> Icons.Filled.AutoStories
+    }
+
     Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        color = WarmAlabaster,
-        border = BorderStroke(1.dp, SandBorder)
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        color = if (selected) RoyalPurple else WarmAlabaster,
+        border = BorderStroke(
+            width = if (selected) 1.3.dp else 1.dp,
+            color = if (selected) BrightGold else SandBorder
+        ),
+        shadowElevation = if (selected) 5.dp else 1.dp
     ) {
-        Column(
-            modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = RoyalPurple
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = InkSecondary,
-                maxLines = 1
-            )
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        if (selected) BrightGold.copy(alpha = 0.22f)
+                        else category.accentColor.copy(alpha = 0.14f)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = category.title,
+                    tint = if (selected) BrightGold else category.accentColor,
+                    modifier = Modifier.size(21.dp)
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = category.title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = if (selected) InkOnDark else InkPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = category.subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (selected) ChampagneGold else InkSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun TraditionSpotlightCard(
-    tradition: FolkTradition,
+private fun PopularStatePhotoCard(
+    state: PopularState,
+    selected: Boolean,
     onClick: () -> Unit
 ) {
     Surface(
         modifier = Modifier
-            .width(172.dp)
+            .width(156.dp)
+            .height(194.dp)
             .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
+        color = VelvetNight,
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) BrightGold else AntiqueGold.copy(alpha = 0.45f)
+        ),
+        shadowElevation = if (selected) 8.dp else 3.dp
+    ) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            Image(
+                painter = painterResource(state.photoRes),
+                contentDescription = "${state.stateName} folk performance",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.Transparent,
+                                VelvetNight.copy(alpha = 0.35f),
+                                VelvetNight.copy(alpha = 0.90f)
+                            )
+                        )
+                    )
+            )
+            GoldBadge(
+                text = state.traditionsCount.uppercase(),
+                onDark = true,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(10.dp)
+            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(12.dp)
+            ) {
+                Text(
+                    text = state.stateName,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    color = InkOnDark,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = state.signatureStyle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ChampagneGold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeaturedArtistCard(
+    artist: FeaturedArtist,
+    onListen: () -> Unit
+) {
+    Surface(
+        modifier = Modifier
+            .width(238.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .clickable(onClick = onListen),
         shape = RoundedCornerShape(22.dp),
         color = WarmAlabaster,
         border = BorderStroke(1.dp, SandBorder),
         shadowElevation = 3.dp
     ) {
-        Column {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(118.dp)
-            ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(
-                    painter = painterResource(tradition.artworkRes),
-                    contentDescription = tradition.name,
+                    painter = painterResource(artist.photoRes),
+                    contentDescription = artist.name,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-                Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Transparent, VelvetNight.copy(alpha = 0.72f))
-                            )
+                        .size(62.dp)
+                        .clip(CircleShape)
+                        .border(2.dp, AntiqueGold, CircleShape)
+                )
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = artist.name,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = InkPrimary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Filled.Place,
+                            contentDescription = null,
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(12.dp)
                         )
-                )
-                GoldBadge(
-                    text = tradition.region.label,
-                    onDark = true,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(10.dp)
-                )
+                        Spacer(Modifier.width(2.dp))
+                        Text(
+                            text = artist.state,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = InkSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            GoldBadge(text = artist.specialty)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = artist.bio,
+                style = MaterialTheme.typography.bodySmall,
+                color = InkSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                lineHeight = 17.sp
+            )
+            Spacer(Modifier.height(10.dp))
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = RoyalPurple
+            ) {
                 Row(
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(10.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.MusicNote,
+                        imageVector = Icons.Filled.PlayArrow,
                         contentDescription = null,
                         tint = BrightGold,
-                        modifier = Modifier.size(13.dp)
+                        modifier = Modifier.size(15.dp)
                     )
-                    Spacer(Modifier.width(3.dp))
+                    Spacer(Modifier.width(4.dp))
                     Text(
-                        text = tradition.state,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = InkOnDark
+                        text = "Listen to Featured Track",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = ChampagneGold
                     )
                 }
             }
-            Column(modifier = Modifier.padding(12.dp)) {
+        }
+    }
+}
+
+@Composable
+private fun LivePerformanceCard(
+    title: String,
+    subtitle: String,
+    photoRes: Int,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = Modifier
+            .width(252.dp)
+            .height(166.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
+        color = VelvetNight,
+        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
+        shadowElevation = 4.dp
+    ) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            Image(
+                painter = painterResource(photoRes),
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.Transparent,
+                                VelvetNight.copy(alpha = 0.25f),
+                                VelvetNight.copy(alpha = 0.88f)
+                            )
+                        )
+                    )
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp)
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(BrightGold),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.PlayArrow,
+                    contentDescription = "Play moment",
+                    tint = VelvetNight,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(14.dp)
+            ) {
                 Text(
-                    text = tradition.name,
+                    text = title,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = InkPrimary,
+                    color = InkOnDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(3.dp))
                 Text(
-                    text = tradition.tagline,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = InkSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    lineHeight = 16.sp
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ChampagneGold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
