@@ -62,6 +62,7 @@ import com.melora.folk.ui.screens.ExploreScreen
 import com.melora.folk.ui.screens.HomeScreen
 import com.melora.folk.ui.screens.InstrumentsScreen
 import com.melora.folk.ui.screens.QuizScreen
+import com.melora.folk.ui.screens.TamilNaduScreen
 import com.melora.folk.ui.sheets.InstrumentDetailDialog
 import com.melora.folk.ui.sheets.NowPlayingSheet
 import com.melora.folk.ui.sheets.TraditionDetailDialog
@@ -122,6 +123,7 @@ private fun MeloraApp(
 
     var selectedTradition by remember { mutableStateOf<FolkTradition?>(null) }
     var selectedInstrument by remember { mutableStateOf<FolkInstrument?>(null) }
+    var showTamilNaduSection by remember { mutableStateOf(false) }
 
     var favoriteTrackIds by remember { mutableStateOf(prefs.loadFavoriteTracks()) }
     var bookmarkedTraditions by remember { mutableStateOf(prefs.loadBookmarkedTraditions()) }
@@ -206,12 +208,30 @@ private fun MeloraApp(
                 }
                 MeloraBottomBar(
                     activeTab = activeTab,
-                    onSelectTab = { activeTab = it }
+                    onSelectTab = {
+                        showTamilNaduSection = false
+                        activeTab = it
+                    }
                 )
             }
         }
     ) { innerPadding ->
         val bottomPad = PaddingValues(bottom = innerPadding.calculateBottomPadding())
+        if (showTamilNaduSection) {
+            TamilNaduScreen(
+                currentTrackId = currentTrack?.id,
+                isPlaying = isPlaying,
+                favoriteTrackIds = favoriteTrackIds,
+                onPlayTrack = { track ->
+                    queue = FolkRepository.tamilNaduTracks()
+                    playTrack(track)
+                    showNowPlaying = true
+                },
+                onToggleFavorite = ::toggleFavorite,
+                onBack = { showTamilNaduSection = false },
+                contentBottomPadding = bottomPad
+            )
+        } else {
         AnimatedContent(
             targetState = activeTab,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -234,6 +254,7 @@ private fun MeloraApp(
                     onPreviewInstrument = { inst -> audioEngine.previewInstrument(inst) },
                     onOpenExplore = { activeTab = MeloraTab.EXPLORE },
                     onOpenQuiz = { activeTab = MeloraTab.QUIZ },
+                    onOpenTamilNadu = { showTamilNaduSection = true },
                     contentBottomPadding = bottomPad
                 )
 
@@ -271,6 +292,7 @@ private fun MeloraApp(
                     contentBottomPadding = bottomPad
                 )
             }
+        }
         }
     }
 

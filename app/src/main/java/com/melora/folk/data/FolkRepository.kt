@@ -15,6 +15,8 @@ import com.melora.folk.model.RagaScale
 import com.melora.folk.model.RegionFilter
 import com.melora.folk.model.SeasonFilter
 import com.melora.folk.model.TalaPattern
+import com.melora.folk.model.TamilNaduGenreInfo
+import com.melora.folk.model.TamilNaduStyleFilter
 import com.melora.folk.ui.theme.AntiqueGold
 import com.melora.folk.ui.theme.CrimsonKumkum
 import com.melora.folk.ui.theme.ForestSage
@@ -72,18 +74,94 @@ object FolkRepository {
             artist = "Thanjavur Folk Collective",
             state = "Tamil Nadu",
             region = RegionFilter.SOUTH,
-            tradition = "Nadaswaram & Villu Paatu",
+            tradition = "Nadaswaram & Thavil",
             durationSec = 172,
             bpm = 104,
             raga = RagaScale.BHAIRAV,
             tala = TalaPattern.ADI,
             mood = "Sacred • Vibrant",
             story = "Before sunrise across temple towns of Tamil Nadu, double-reed nadaswaram melodies intertwine with resonant thavil beats to awaken the courtyard.",
-            keyInstruments = listOf("Nadaswaram", "Thavil", "Talam"),
+            keyInstruments = listOf("Nadaswaram", "Thavil", "Ilathalam"),
             melodyPattern = listOf(0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 2, 0),
             accentColor = CrimsonKumkum,
-            artworkRes = R.drawable.art_south_temple,
-            voiceType = "wind"
+            artworkRes = R.drawable.photo_south_nadaswaram_perf,
+            voiceType = "nadaswaram"
+        ),
+        FolkTrack(
+            id = "tr_tn_parai_adavu",
+            title = "Thappattam Adavu (Parai Isai)",
+            artist = "Madurai Parai Kalai Kuzhu",
+            state = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            tradition = "Parai Isai",
+            durationSec = 168,
+            bpm = 134,
+            raga = RagaScale.SHIVARANJANI,
+            tala = TalaPattern.BIHU,
+            mood = "Thunderous • Heroic",
+            story = "Rooted in ancient Tamil Sangam battlefields and village announcements, twin bamboo sticks strike taut calfskin frame drums in electrifying interlocking Adavu rhythms and blazing flam rolls.",
+            keyInstruments = listOf("Parai (Thappu)", "Bamboo Kucchi", "Salangai"),
+            melodyPattern = listOf(0, 2, 3, 4, 3, 2, 0, 2, 3, 5, 4, 2),
+            accentColor = TerracottaRose,
+            artworkRes = R.drawable.photo_punjab_dhol_perf,
+            voiceType = "parai"
+        ),
+        FolkTrack(
+            id = "tr_tn_villupattu",
+            title = "Kanyakumari Bow Ballad",
+            artist = "Tirunelveli Villisai Troupe",
+            state = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            tradition = "Villupattu",
+            durationSec = 198,
+            bpm = 96,
+            raga = RagaScale.YAMAN,
+            tala = TalaPattern.DADRA,
+            mood = "Storytelling • Devotional",
+            story = "Under flickering brass temple lamps, a lead narrator plucks a grand arched bow hung with shimmering brass bells while clay kudam bass and udukkai rhythms weave ancient Tamil legends through the night.",
+            keyInstruments = listOf("Villu (Bow)", "Brass Bells", "Kudam", "Udukkai"),
+            melodyPattern = listOf(0, 2, 4, 5, 4, 3, 2, 1, 2, 4, 3, 0),
+            accentColor = AntiqueGold,
+            artworkRes = R.drawable.photo_tn_villupattu,
+            voiceType = "villu"
+        ),
+        FolkTrack(
+            id = "tr_tn_gaana",
+            title = "Marina Twilight Gaana",
+            artist = "North Madras Gaana Sabha",
+            state = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            tradition = "Gaana",
+            durationSec = 182,
+            bpm = 114,
+            raga = RagaScale.KHAMAJ,
+            tala = TalaPattern.KEHERWA,
+            mood = "Soulful • Street Pulse",
+            story = "Born in the vibrant neighborhoods of Chennai, Gaana transforms everyday joys, love, resilience, and witty social commentary into unforgettable call-and-response verses over warm harmonium and crisp dholak.",
+            keyInstruments = listOf("Dholak", "Harmonium", "Talam"),
+            melodyPattern = listOf(0, 2, 3, 4, 5, 4, 2, 3, 4, 2, 1, 0),
+            accentColor = RoyalPurple,
+            artworkRes = R.drawable.photo_garba_perf,
+            voiceType = "gaana"
+        ),
+        FolkTrack(
+            id = "tr_tn_temmangu",
+            title = "Cauvery Harvest Temmangu",
+            artist = "Trichy Gramiya Isai",
+            state = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            tradition = "Traditional Folk",
+            durationSec = 176,
+            bpm = 108,
+            raga = RagaScale.DESH,
+            tala = TalaPattern.KEHERWA,
+            mood = "Earthy • Joyful",
+            story = "Sung across fertile Cauvery paddy fields during sunrise planting and Pongal harvest, Temmangu and Kummi songs radiate warmth, humor, and timeless gratitude to rain and earth.",
+            keyInstruments = listOf("Nadaswaram", "Thavil", "Udukkai", "Ilathalam"),
+            melodyPattern = listOf(0, 1, 2, 3, 4, 5, 4, 2, 3, 2, 1, 0),
+            accentColor = ForestSage,
+            artworkRes = R.drawable.photo_south_nadaswaram_perf,
+            voiceType = "nadaswaram"
         ),
         FolkTrack(
             id = "tr_garba_circle",
@@ -806,6 +884,79 @@ object FolkRepository {
             photoRes = R.drawable.photo_garba_perf
         )
     )
+
+    val tamilNaduGenres: List<TamilNaduGenreInfo> = listOf(
+        TamilNaduGenreInfo(
+            id = "tn_parai",
+            style = TamilNaduStyleFilter.PARAI,
+            title = "Parai Isai (Thappattam)",
+            tamilSubtitle = "பறை இசை • Ancient Frame Drum",
+            era = "Sangam Era • 2,000+ Years",
+            description = "Parai Isai is the pulsing heartbeat of Tamil folk music. Performed with a circular shallow wooden frame drum covered in taut skin and struck with two slender bamboo sticks, its interlocking polyrhythms ignite village festivals, cultural marches, and joyous dances.",
+            history = "Referenced extensively in Sangam literature as 'Parai', the instrument originally served as the sacred voice of public proclamations, harvest celebrations, victory processions, and spiritual rituals. Today, Parai revival collectives across Madurai, Chennai, and Tiruvallur celebrate it worldwide as a symbol of Tamil pride, equality, and rhythmic mastery.",
+            instruments = listOf("Parai Frame Drum", "Bamboo Kucchi Sticks", "Salangai Ankle Bells"),
+            culturalHighlight = "Known for thrilling 'Adavu' rhythm cycles combining leaping group choreography with thunderous drum breaks.",
+            demoVoiceType = "parai",
+            photoRes = R.drawable.photo_punjab_dhol_perf,
+            accentColor = TerracottaRose
+        ),
+        TamilNaduGenreInfo(
+            id = "tn_villupattu",
+            style = TamilNaduStyleFilter.VILLUPATTU,
+            title = "Villupattu (Villisai)",
+            tamilSubtitle = "வில்லுப்பாட்டு • Musical Bow Song",
+            era = "15th Century • Southern Tamil Nadu",
+            description = "Villupattu is a dramatic musical storytelling tradition anchored by a towering curved wooden bow draped with shimmering brass bells. The lead storyteller weaves humor, philosophy, and heroic epics through song while companion musicians respond on clay pots and hourglass drums.",
+            history = "Flourishing across Kanyakumari, Tirunelveli, and Thoothukudi, Villupattu evolved as an accessible open-air theater inside village temple courtyards during Kodai festivals. Traditionally held overnight under oil lamps, it preserved regional legends, folk deities, and moral tales for generations without written scripts.",
+            instruments = listOf("Villu Musical Bow", "Brass Bells", "Kudam (Clay Pot)", "Udukkai", "Kattai"),
+            culturalHighlight = "Blend of soaring devotional melody, witty call-and-response dialogue, and shimmering brass bell cadence.",
+            demoVoiceType = "villu",
+            photoRes = R.drawable.photo_tn_villupattu,
+            accentColor = AntiqueGold
+        ),
+        TamilNaduGenreInfo(
+            id = "tn_gaana",
+            style = TamilNaduStyleFilter.GAANA,
+            title = "Chennai Gaana",
+            tamilSubtitle = "கானா இசை • Urban Folk Voice",
+            era = "18th Century Onwards • Chennai",
+            description = "Soulful, raw, poetic, and irrepressibly lively, Gaana is the urban folk pulse of Madras (Chennai). Sung in unmistakable colloquial Tamil with spontaneous improvisation, it speaks candidly of love, hardship, friendship, and everyday neighborhood life.",
+            history = "Originally sung during community gatherings, coastal fishing evenings, and philosophical ceremonies in North Chennai, Gaana fused rhythmic Tamil storytelling with catchy folk refrains, dholak patterns, and harmonium warmth. Today it stands as a celebrated cultural bridge uniting traditional grassroots poets with global Tamil cinema and indie stages.",
+            instruments = listOf("Dholak", "Frame Drum", "Harmonium", "Brass Talam"),
+            culturalHighlight = "Renowned for spontaneous rhyme duels, infectious chorus claps, and deeply heartfelt lyrical honesty.",
+            demoVoiceType = "gaana",
+            photoRes = R.drawable.photo_garba_perf,
+            accentColor = RoyalPurple
+        ),
+        TamilNaduGenreInfo(
+            id = "tn_traditional",
+            style = TamilNaduStyleFilter.TRADITIONAL,
+            title = "Traditional Folk & Temple Isai",
+            tamilSubtitle = "கிராமிய இசை • Temmangu, Kummi & Nadaswaram",
+            era = "Ancient Agrarian & Temple Roots",
+            description = "From dawn Nadaswaram fanfares in Thanjavur temple corridors to joyful Cauvery harvest Temmangu, Kummi clapping circles, and Oyilattam village dances, Tamil Nadu's traditional folk repertoire mirrors every season of agrarian and spiritual life.",
+            history = "Rooted in the five classical Tamil landscapes (Thinai) — Kurinji, Mullai, Marutham, Neithal, and Palai — folk melodies naturally matched work songs, lullabies (Thaalattu), monsoon prayers, and temple processions. Nadaswaram and Thavil ensembles became inseparable from auspicious gatherings across South India.",
+            instruments = listOf("Nadaswaram", "Thavil", "Ilathalam", "Udukkai", "Pambai"),
+            culturalHighlight = "Expressive double-reed gamaka glides paired with booming barrel-drum percussion in open temple courtyards.",
+            demoVoiceType = "nadaswaram",
+            photoRes = R.drawable.photo_south_nadaswaram_perf,
+            accentColor = CrimsonKumkum
+        )
+    )
+
+    fun tamilNaduTracks(style: TamilNaduStyleFilter = TamilNaduStyleFilter.ALL): List<FolkTrack> {
+        val tnTracks = tracks.filter { it.state.equals("Tamil Nadu", ignoreCase = true) }
+        return when (style) {
+            TamilNaduStyleFilter.ALL -> tnTracks
+            TamilNaduStyleFilter.PARAI -> tnTracks.filter { it.tradition.contains("Parai", ignoreCase = true) }
+            TamilNaduStyleFilter.VILLUPATTU -> tnTracks.filter { it.tradition.contains("Villupattu", ignoreCase = true) }
+            TamilNaduStyleFilter.GAANA -> tnTracks.filter { it.tradition.contains("Gaana", ignoreCase = true) }
+            TamilNaduStyleFilter.TRADITIONAL -> tnTracks.filter {
+                it.tradition.contains("Nadaswaram", ignoreCase = true) ||
+                    it.tradition.contains("Traditional Folk", ignoreCase = true)
+            }
+        }
+    }
 
     fun trackById(id: String): FolkTrack? = tracks.find { it.id == id }
     fun tracksForTradition(tradition: FolkTradition): List<FolkTrack> =

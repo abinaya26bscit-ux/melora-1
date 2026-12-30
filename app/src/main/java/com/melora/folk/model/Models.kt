@@ -176,3 +176,27 @@ data class FeaturedArtist(
     val linkedTrackId: String,
     @DrawableRes val photoRes: Int
 )
+
+enum class TamilNaduStyleFilter(val label: String) {
+    ALL("All"),
+    PARAI("Parai Isai"),
+    VILLUPATTU("Villupattu"),
+    GAANA("Gaana"),
+    TRADITIONAL("Traditional Folk")
+}
+
+@Immutable
+data class TamilNaduGenreInfo(
+    val id: String,
+    val style: TamilNaduStyleFilter,
+    val title: String,
+    val tamilSubtitle: String,
+    val era: String,
+    val description: String,
+    val history: String,
+    val instruments: List<String>,
+    val culturalHighlight: String,
+    val demoVoiceType: String,
+    @DrawableRes val photoRes: Int,
+    val accentColor: Color
+)

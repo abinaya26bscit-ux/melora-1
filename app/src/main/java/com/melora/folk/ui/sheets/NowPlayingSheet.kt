@@ -153,26 +153,70 @@ fun NowPlayingSheet(
 
                 Spacer(Modifier.height(22.dp))
 
-                // Rotating Mandala Medallion Artwork
-                Box(
-                    modifier = Modifier.size(286.dp),
-                    contentAlignment = Alignment.Center
+                // Realistic Live Performance Photo Stage with Mandala Aura
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(260.dp),
+                    shape = RoundedCornerShape(26.dp),
+                    color = VelvetNight,
+                    border = BorderStroke(1.5.dp, BrightGold.copy(alpha = 0.72f)),
+                    shadowElevation = 12.dp
                 ) {
-                    MandalaOrnament(
-                        modifier = Modifier.size(286.dp),
-                        color = BrightGold.copy(alpha = 0.34f),
-                        petalCount = 16,
-                        spinning = isPlaying
-                    )
-                    Image(
-                        painter = painterResource(track.artworkRes),
-                        contentDescription = track.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(214.dp)
-                            .clip(CircleShape)
-                            .border(3.dp, BrightGold.copy(alpha = 0.85f), CircleShape)
-                    )
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        Image(
+                            painter = painterResource(track.artworkRes),
+                            contentDescription = track.title,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(
+                                            VelvetNight.copy(alpha = 0.12f),
+                                            VelvetNight.copy(alpha = 0.25f),
+                                            VelvetNight.copy(alpha = 0.76f)
+                                        )
+                                    )
+                                )
+                        )
+                        MandalaOrnament(
+                            modifier = Modifier
+                                .size(110.dp)
+                                .align(Alignment.TopEnd)
+                                .padding(10.dp),
+                            color = BrightGold.copy(alpha = 0.38f),
+                            petalCount = 12,
+                            spinning = isPlaying
+                        )
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.TopStart)
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            GoldBadge(text = "LIVE PERFORMANCE", onDark = true)
+                        }
+                        Column(
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .padding(14.dp)
+                        ) {
+                            Text(
+                                text = "${track.tradition} • ${track.state}",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = BrightGold
+                            )
+                            Text(
+                                text = "44.1 kHz Live Acoustic Instrument Audio",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = ChampagneGold.copy(alpha = 0.9f)
+                            )
+                        }
+                    }
                 }
 
                 Spacer(Modifier.height(24.dp))
@@ -310,7 +354,7 @@ fun NowPlayingSheet(
 
                 Spacer(Modifier.height(22.dp))
 
-                // Cultural Story Card
+                // Cultural Description & History Card
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
@@ -319,7 +363,7 @@ fun NowPlayingSheet(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "BEHIND THE MELODY",
+                            text = "DESCRIPTION & HISTORY",
                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
                             color = BrightGold
                         )
@@ -331,7 +375,7 @@ fun NowPlayingSheet(
                         )
                         Spacer(Modifier.height(10.dp))
                         Text(
-                            text = "Featured Instruments: ${track.keyInstruments.joinToString(" • ")}",
+                            text = "Live Instruments: ${track.keyInstruments.joinToString(" • ")}",
                             style = MaterialTheme.typography.labelSmall,
                             color = InkMutedOnDark
                         )
