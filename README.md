@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MELORA — Indian Folk Music & Culture
 
 A modern Android application built with **Kotlin**, **Jetpack Compose**, and **Material 3** celebrating Indian folk music, traditions, instruments, and seasonal festivals in a refined **royal purple, warm cream, and antique gold** mobile design.
@@ -76,3 +77,6 @@ adb install -r MELORA-1.0.0.apk
 - **Compose BOM**: `2024.12.01`
 - **compileSdk / targetSdk**: `35`
 - **minSdk**: `24` (Android 7.0+)
+=======
+# melora-1
+>>>>>>> 5c4b930e0ce41b90f1735b136f81b1f288ed3f60
