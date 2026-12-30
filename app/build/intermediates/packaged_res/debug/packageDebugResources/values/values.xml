@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="antique_gold">#C99A3B</color>
+    <color name="bright_gold">#E6C36A</color>
+    <color name="cream_canvas">#FAF5EA</color>
+    <color name="royal_purple">#3D1C5A</color>
+    <color name="velvet_purple">#240F38</color>
+    <string name="app_name">MELORA</string>
+    <style name="Theme.MELORA" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream_canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/cream_canvas</item>
+    </style>
+</resources>

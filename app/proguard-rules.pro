@@ -1,0 +1,1 @@
+# MELORA proguard rules

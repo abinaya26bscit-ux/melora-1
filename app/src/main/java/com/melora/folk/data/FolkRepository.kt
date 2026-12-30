@@ -1,0 +1,661 @@
+package com.melora.folk.data
+
+import com.melora.folk.R
+import com.melora.folk.model.CulturalQuote
+import com.melora.folk.model.FolkFestival
+import com.melora.folk.model.FolkInstrument
+import com.melora.folk.model.FolkTrack
+import com.melora.folk.model.FolkTradition
+import com.melora.folk.model.InstrumentFamily
+import com.melora.folk.model.QuizQuestion
+import com.melora.folk.model.RagaScale
+import com.melora.folk.model.RegionFilter
+import com.melora.folk.model.SeasonFilter
+import com.melora.folk.model.TalaPattern
+import com.melora.folk.ui.theme.AntiqueGold
+import com.melora.folk.ui.theme.CrimsonKumkum
+import com.melora.folk.ui.theme.ForestSage
+import com.melora.folk.ui.theme.IndigoLotuses
+import com.melora.folk.ui.theme.PeacockTeal
+import com.melora.folk.ui.theme.PlumAccent
+import com.melora.folk.ui.theme.RoyalPurple
+import com.melora.folk.ui.theme.SaffronOchre
+import com.melora.folk.ui.theme.TerracottaRose
+
+object FolkRepository {
+
+    val tracks: List<FolkTrack> = listOf(
+        FolkTrack(
+            id = "tr_kesariya",
+            title = "Kesariya Sand Dunes",
+            artist = "Manganiyar Ensemble",
+            state = "Rajasthan",
+            region = RegionFilter.WEST,
+            tradition = "Maand & Manganiyar",
+            durationSec = 186,
+            bpm = 96,
+            raga = RagaScale.MAND,
+            tala = TalaPattern.KEHERWA,
+            mood = "Regal • Twilight",
+            story = "Born in the Thar desert courts, Maand songs welcome travelers with soaring vocal ornaments over shimmering kamayacha bowing and crisp dholak cadences.",
+            keyInstruments = listOf("Kamayacha", "Dholak", "Khartal"),
+            melodyPattern = listOf(0, 2, 3, 4, 3, 2, 4, 5, 4, 3, 2, 1, 2, 0),
+            accentColor = SaffronOchre,
+            artworkRes = R.drawable.art_rajasthan,
+            voiceType = "bowed"
+        ),
+        FolkTrack(
+            id = "tr_baul_river",
+            title = "Moner Manush (River Song)",
+            artist = "Lalon Fakir Lineage",
+            state = "West Bengal",
+            region = RegionFilter.EAST,
+            tradition = "Baul Mystic Folk",
+            durationSec = 204,
+            bpm = 84,
+            raga = RagaScale.DESH,
+            tala = TalaPattern.DADRA,
+            mood = "Soulful • Mystic",
+            story = "Wandering Baul minstrels seek the divine within the human heart, keeping hypnotic time with a single-string ektara and ankle bells along rural Bengal rivers.",
+            keyInstruments = listOf("Ektara", "Dotara", "Duggi"),
+            melodyPattern = listOf(0, 1, 2, 3, 4, 3, 2, 3, 5, 4, 2, 0),
+            accentColor = IndigoLotuses,
+            artworkRes = R.drawable.art_bengal_baul,
+            voiceType = "plucked"
+        ),
+        FolkTrack(
+            id = "tr_temple_dawn",
+            title = "Margazhi Gopuram Dawn",
+            artist = "Thanjavur Folk Collective",
+            state = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            tradition = "Nadaswaram & Villu Paatu",
+            durationSec = 172,
+            bpm = 104,
+            raga = RagaScale.BHAIRAV,
+            tala = TalaPattern.ADI,
+            mood = "Sacred • Vibrant",
+            story = "Before sunrise across temple towns of Tamil Nadu, double-reed nadaswaram melodies intertwine with resonant thavil beats to awaken the courtyard.",
+            keyInstruments = listOf("Nadaswaram", "Thavil", "Talam"),
+            melodyPattern = listOf(0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 2, 0),
+            accentColor = CrimsonKumkum,
+            artworkRes = R.drawable.art_south_temple,
+            voiceType = "wind"
+        ),
+        FolkTrack(
+            id = "tr_garba_circle",
+            title = "Chandra Garba Raas",
+            artist = "Saurashtra Mandali",
+            state = "Gujarat",
+            region = RegionFilter.WEST,
+            tradition = "Garba & Dandiya Raas",
+            durationSec = 195,
+            bpm = 122,
+            raga = RagaScale.KHAMAJ,
+            tala = TalaPattern.GARBA,
+            mood = "Festive • Joyful",
+            story = "Danced in concentric circles around a glowing earthen lamp (garbo), Gujarat's autumn rhythm builds from graceful claps into joyful spinning energy.",
+            keyInstruments = listOf("Dhol", "Shehnai", "Manjira"),
+            melodyPattern = listOf(0, 2, 4, 3, 4, 5, 4, 2, 3, 1, 2, 0),
+            accentColor = TerracottaRose,
+            artworkRes = R.drawable.art_festival_dance,
+            voiceType = "wind"
+        ),
+        FolkTrack(
+            id = "tr_bihu_spring",
+            title = "Brahmaputra Rongali",
+            artist = "Jorhat Bihu Troupe",
+            state = "Assam",
+            region = RegionFilter.NORTHEAST,
+            tradition = "Rongali Bihu",
+            durationSec = 160,
+            bpm = 132,
+            raga = RagaScale.PAHADI,
+            tala = TalaPattern.BIHU,
+            mood = "Lively • Spring",
+            story = "Welcoming the Assamese New Year and spring rain, buffalo-horn pepa pipes answer brisk dhol rolls and bamboo gogona twangs across emerald tea valleys.",
+            keyInstruments = listOf("Pepa", "Bihu Dhol", "Gogona"),
+            melodyPattern = listOf(0, 2, 3, 4, 5, 4, 3, 4, 2, 0, 2, 3),
+            accentColor = ForestSage,
+            artworkRes = R.drawable.art_festival_dance,
+            voiceType = "wind"
+        ),
+        FolkTrack(
+            id = "tr_punjab_harvest",
+            title = "Golden Wheat Jugni",
+            artist = "Doaba Folk Singers",
+            state = "Punjab",
+            region = RegionFilter.NORTH,
+            tradition = "Jugni & Bhangra",
+            durationSec = 178,
+            bpm = 128,
+            raga = RagaScale.KAFI,
+            tala = TalaPattern.KEHERWA,
+            mood = "Energetic • Celebratory",
+            story = "Celebrating harvest abundance on Baisakhi and Lohri nights, double-flute algoza melodies soar over booming dhol swings and exuberant chimta rings.",
+            keyInstruments = listOf("Algoza", "Dhol", "Tumbi"),
+            melodyPattern = listOf(0, 2, 3, 5, 4, 3, 2, 3, 4, 2, 0),
+            accentColor = AntiqueGold,
+            artworkRes = R.drawable.hero_folk_banner,
+            voiceType = "plucked"
+        ),
+        FolkTrack(
+            id = "tr_pandavani_tale",
+            title = "Narmada Ballad",
+            artist = "Bastar Storytellers",
+            state = "Chhattisgarh",
+            region = RegionFilter.CENTRAL,
+            tradition = "Pandavani",
+            durationSec = 212,
+            bpm = 90,
+            raga = RagaScale.SHIVARANJANI,
+            tala = TalaPattern.RUPAK,
+            mood = "Epic • Dramatic",
+            story = "With a single adorned tambura held as both instrument and dramatic prop, Pandavani narrators weave epic ballads from the Mahabharata with hypnotic fervor.",
+            keyInstruments = listOf("Tambura", "Kartal", "Harmonium"),
+            melodyPattern = listOf(0, 2, 3, 4, 3, 2, 1, 2, 4, 3, 0),
+            accentColor = RoyalPurple,
+            artworkRes = R.drawable.art_rajasthan,
+            voiceType = "bowed"
+        ),
+        FolkTrack(
+            id = "tr_kerala_edakka",
+            title = "Backwater Sopana Echo",
+            artist = "Thrissur Percussionists",
+            state = "Kerala",
+            region = RegionFilter.SOUTH,
+            tradition = "Sopana Sangeetham",
+            durationSec = 188,
+            bpm = 78,
+            raga = RagaScale.YAMAN,
+            tala = TalaPattern.DADRA,
+            mood = "Meditative • Serene",
+            story = "Sung quietly along temple steps beside monsoon backwaters, the hourglass edakka bends pitch like a human voice, glowing with devotion and stillness.",
+            keyInstruments = listOf("Edakka", "Ilathalam", "Kombu"),
+            melodyPattern = listOf(0, 2, 4, 5, 6, 4, 3, 2, 3, 1, 0),
+            accentColor = PeacockTeal,
+            artworkRes = R.drawable.art_south_temple,
+            voiceType = "plucked"
+        ),
+        FolkTrack(
+            id = "tr_kashmir_rouf",
+            title = "Saffron Valley Rouf",
+            artist = "Srinagar Folk Choir",
+            state = "Jammu & Kashmir",
+            region = RegionFilter.NORTH,
+            tradition = "Rouf & Chakri",
+            durationSec = 190,
+            bpm = 92,
+            raga = RagaScale.PAHADI,
+            tala = TalaPattern.KEHERWA,
+            mood = "Poetic • Misty",
+            story = "Across blossoming saffron fields, linked rows of women perform lyrical Rouf refrains layered with delicate rabab plucks and warm earthen tumbaknari drums.",
+            keyInstruments = listOf("Rabab", "Tumbaknari", "Sarangi"),
+            melodyPattern = listOf(0, 2, 3, 5, 4, 3, 2, 1, 2, 3, 2, 0),
+            accentColor = PlumAccent,
+            artworkRes = R.drawable.art_bengal_baul,
+            voiceType = "bowed"
+        ),
+        FolkTrack(
+            id = "tr_maharashtra_lavani",
+            title = "Dholki Ghungroo Pulse",
+            artist = "Kolhapur Sangeet Sabha",
+            state = "Maharashtra",
+            region = RegionFilter.WEST,
+            tradition = "Lavani & Powada",
+            durationSec = 165,
+            bpm = 116,
+            raga = RagaScale.KHAMAJ,
+            tala = TalaPattern.DADRA,
+            mood = "Bold • Expressive",
+            story = "Rooted in quick-witted poetry and electrifying dholki patterns, Lavani celebrates rhythmic precision, expressive storytelling, and gleaming brass ghungroos.",
+            keyInstruments = listOf("Dholki", "Ghungroo", "Harmonium"),
+            melodyPattern = listOf(0, 3, 4, 5, 4, 2, 3, 4, 2, 1, 0),
+            accentColor = TerracottaRose,
+            artworkRes = R.drawable.hero_folk_banner,
+            voiceType = "plucked"
+        )
+    )
+
+    val traditions: List<FolkTradition> = listOf(
+        FolkTradition(
+            id = "trad_manganiyar",
+            name = "Manganiyar & Langa",
+            state = "Rajasthan",
+            region = RegionFilter.WEST,
+            era = "16th Century Onwards",
+            tagline = "Royal ballads of the Thar desert courts",
+            description = "Hereditary musicians of western Rajasthan renowned for crystalline high-register vocals, intricate rhythmic math, and desert poetry celebrating monsoon rains, hospitality, and devotion.",
+            history = "For centuries, Manganiyar and Langa communities served as oral historians and musicians for Rajput patrons, preserving lineage songs (badhawa), seasonal ragas, and Sufi verses by memory alone.",
+            season = "Winter & Desert Festivals",
+            instruments = listOf("Kamayacha", "Sarangi", "Dholak", "Khartal"),
+            danceForm = "Kalbelia & Ghoomar",
+            culturalRole = "Ceremonial welcomes, weddings, dusk desert gatherings",
+            accentColor = SaffronOchre,
+            artworkRes = R.drawable.art_rajasthan
+        ),
+        FolkTradition(
+            id = "trad_baul",
+            name = "Baul Mystic Tradition",
+            state = "West Bengal",
+            region = RegionFilter.EAST,
+            era = "UNESCO Intangible Heritage",
+            tagline = "Wandering poets singing the song of the heart",
+            description = "Blending Vaishnava mysticism and Sufi philosophy, Baul minstrels compose ecstatic songs about the 'Moner Manush'—the inner divine residing within every human being.",
+            history = "Flourishing across rural Bengal and popularized globally through Rabindranath Tagore's admiration, Baul philosophy transcends caste and scripture in favor of lived love and humility.",
+            season = "Winter (Poush Mela) & Spring",
+            instruments = listOf("Ektara", "Dotara", "Duggi", "Ankle Bells"),
+            danceForm = "Ecstatic spinning steps",
+            culturalRole = "Rural fairs, philosophical storytelling, twilight shrines",
+            accentColor = IndigoLotuses,
+            artworkRes = R.drawable.art_bengal_baul
+        ),
+        FolkTradition(
+            id = "trad_villupaatu",
+            name = "Villu Paatu & Nadaswaram",
+            state = "Tamil Nadu",
+            region = RegionFilter.SOUTH,
+            era = "Ancient Sangam Roots",
+            tagline = "Bow-song epics and sacred temple fanfare",
+            description = "Villu Paatu transforms a giant brass-belled musical bow into a storytelling stage, while nadaswaram and thavil ensembles crown southern temples with radiant double-reed melodies.",
+            history = "Mentioned in classical Tamil literature, bow songs were performed by traveling bards and community elders to recount heroic legends, village lore, and moral allegories overnight.",
+            season = "Margazhi & Pongal",
+            instruments = listOf("Villu (Bow)", "Udukkai", "Nadaswaram", "Thavil"),
+            danceForm = "Karakattam & Oyilattam",
+            culturalRole = "Temple processions, harvest nights, community epics",
+            accentColor = CrimsonKumkum,
+            artworkRes = R.drawable.art_south_temple
+        ),
+        FolkTradition(
+            id = "trad_garba",
+            name = "Garba & Dandiya Raas",
+            state = "Gujarat",
+            region = RegionFilter.WEST,
+            era = "UNESCO Intangible Heritage",
+            tagline = "Circles of devotion under autumn moonlight",
+            description = "Communities gather in radiant circles around an illuminated earthen pot symbolizing feminine cosmic energy and life's eternal cycle, building tempo through claps and carved wooden sticks.",
+            history = "Originally performed in village courtyards during Navratri, Garba weaves devotional poetry (garbis) into inclusive, multigenerational movement where everyone joins the rhythm.",
+            season = "Autumn (Navratri)",
+            instruments = listOf("Dhol", "Shehnai", "Manjira", "Harmonium"),
+            danceForm = "Garba & Dandiya Raas",
+            culturalRole = "Nine-night Navratri celebration, community solidarity",
+            accentColor = TerracottaRose,
+            artworkRes = R.drawable.art_festival_dance
+        ),
+        FolkTradition(
+            id = "trad_bihu",
+            name = "Rongali Bihu",
+            state = "Assam",
+            region = RegionFilter.NORTHEAST,
+            era = "Ancient Agrarian Heritage",
+            tagline = "Springtime songs of bamboo groves and renewal",
+            description = "Bihu bursts to life every April with crisp hand-spun silk attire, brisk wrist flourishes, and witty call-and-response couplets celebrating nature's bloom and youthful affection.",
+            history = "Rooted in Assam's agrarian calendar, Bihu marks the three turning points of rice cultivation—Rongali (sowing/spring), Kongali (autumn), and Bhogali (harvest feast).",
+            season = "Spring (Mid-April)",
+            instruments = listOf("Bihu Dhol", "Pepa", "Gogona", "Taal"),
+            danceForm = "Bihu Dance",
+            culturalRole = "Assamese New Year, river-bank courtship songs, feasts",
+            accentColor = ForestSage,
+            artworkRes = R.drawable.art_festival_dance
+        ),
+        FolkTradition(
+            id = "trad_bhangra",
+            name = "Bhangra & Jugni",
+            state = "Punjab",
+            region = RegionFilter.NORTH,
+            era = "Agrarian Folk Tradition",
+            tagline = "Earth-shaking dhol joy of the five rivers",
+            description = "Originally welcoming golden wheat harvests, Bhangra combines athletic shoulder bounces with booming dhol syncopation, while Jugni reflects on life's spirit as a wandering firefly.",
+            history = "Evolving across Punjab's fertile Doaba and Majha plains, folk boliyaan (rhyming couplets) turn everyday humor, courage, and gratitude into thunderous celebration.",
+            season = "Spring (Baisakhi) & Winter (Lohri)",
+            instruments = listOf("Dhol", "Algoza", "Tumbi", "Chimta"),
+            danceForm = "Bhangra & Giddha",
+            culturalRole = "Harvest jubilee, weddings, bonfires under winter skies",
+            accentColor = AntiqueGold,
+            artworkRes = R.drawable.hero_folk_banner
+        ),
+        FolkTradition(
+            id = "trad_pandavani",
+            name = "Pandavani Storytelling",
+            state = "Chhattisgarh",
+            region = RegionFilter.CENTRAL,
+            era = "Centuries-old Oral Epic",
+            tagline = "High-energy Mahabharata sung with a lone tambura",
+            description = "A singular lead storyteller sings, acts, and dances chapters of the Mahabharata while a seated chorus responds with gasps, questions, and echoing refrains.",
+            history = "Preserved in Chhattisgarhi dialect through Vedamati (seated) and Kapalik (standing) styles, Pandavani turned classical epics into vibrant living theater for rural audiences.",
+            season = "Post-harvest Evenings",
+            instruments = listOf("Tambura", "Kartal", "Tabla", "Dholak"),
+            danceForm = "Expressive dramatic gesture",
+            culturalRole = "Village gatherings, moral storytelling, cultural pride",
+            accentColor = RoyalPurple,
+            artworkRes = R.drawable.art_rajasthan
+        ),
+        FolkTradition(
+            id = "trad_sopana",
+            name = "Sopana Sangeetham",
+            state = "Kerala",
+            region = RegionFilter.SOUTH,
+            era = "9th Century Origins",
+            tagline = "Intimate temple-step melodies bent by the edakka",
+            description = "Performed beside sacred sanctum steps (sopanam), this contemplative art balances slow rhythmic swells with delicate vocal phrasing and pitched hourglass percussion.",
+            history = "Closely tied to Jayadeva's Gita Govinda and Kerala's temple architecture, Sopana bridges classical ragas with deeply personal folk devotional warmth.",
+            season = "Monsoon & Temple Utsavams",
+            instruments = listOf("Edakka", "Ilathalam", "Chenda", "Shankha"),
+            danceForm = "Accompanies Kathakali & ritual arts",
+            culturalRole = "Sanctum prayers, dawn offerings, meditative reflection",
+            accentColor = PeacockTeal,
+            artworkRes = R.drawable.art_south_temple
+        )
+    )
+
+    val instruments: List<FolkInstrument> = listOf(
+        FolkInstrument(
+            id = "inst_ektara",
+            name = "Ektara",
+            originState = "West Bengal & Pan-India",
+            region = RegionFilter.EAST,
+            family = InstrumentFamily.STRING,
+            material = "Dried gourd, split bamboo, single steel string",
+            description = "A soulful one-string drone lute plucked with one finger while squeezing its bamboo arms to subtly bend pitch—creating the iconic heartbeat of mystic Baul wanderers.",
+            playingStyle = "Held upright with one hand; rhythmic plucking paired with gentle arm pressure for microtonal vibrato.",
+            culturalRole = "Companion to Baul, Fakir, and Bhakti singing",
+            demoScale = RagaScale.DESH,
+            demoBpm = 88,
+            voiceType = "plucked",
+            accentColor = IndigoLotuses
+        ),
+        FolkInstrument(
+            id = "inst_kamayacha",
+            name = "Kamayacha",
+            originState = "Rajasthan",
+            region = RegionFilter.WEST,
+            family = InstrumentFamily.STRING,
+            material = "Mango wood body, goat skin resonator, horsehair bow",
+            description = "With a dramatic circular belly and 17 strings, the Kamayacha yields a deep, smoky resonance unlike any other bowed instrument, unique to the Manganiyar musicians.",
+            playingStyle = "Played seated with a long curved bow drawing wide arcs across main gut strings while sympathetic wires shimmer.",
+            culturalRole = "Heart of Rajasthani desert ballads and welcoming songs",
+            demoScale = RagaScale.MAND,
+            demoBpm = 92,
+            voiceType = "bowed",
+            accentColor = SaffronOchre
+        ),
+        FolkInstrument(
+            id = "inst_dholak",
+            name = "Dholak",
+            originState = "North & Central India",
+            region = RegionFilter.NORTH,
+            family = InstrumentFamily.PERCUSSION,
+            material = "Sheesham or mango wood shell, laced goat/buffalo skins",
+            description = "A double-headed hand drum whose right treble face sparkles while the left bass head—weighted inside with clay-oil paste—blooms with warm resonant glides.",
+            playingStyle = "Slung or rested across the lap, struck with fingertips, palm heels, and sometimes a brass ring for crisp snaps.",
+            culturalRole = "Weddings, bhajans, qawwali, Lavani, and family celebrations",
+            demoScale = RagaScale.KAFI,
+            demoBpm = 112,
+            voiceType = "percussion",
+            accentColor = AntiqueGold
+        ),
+        FolkInstrument(
+            id = "inst_nadaswaram",
+            name = "Nadaswaram",
+            originState = "Tamil Nadu & South India",
+            region = RegionFilter.SOUTH,
+            family = InstrumentFamily.WIND,
+            material = "Aged aachaa wood, flared brass bell, double reed",
+            description = "Among the world's most commanding acoustic wind instruments, its golden-bright voice carries effortlessly across temple courtyards and joyous dawn processions.",
+            playingStyle = "Played using circular breathing to sustain uninterrupted cascading phrases and expressive South Indian gamakas.",
+            culturalRole = "Auspicious emblem of weddings and South Indian temple festivals",
+            demoScale = RagaScale.BHAIRAV,
+            demoBpm = 98,
+            voiceType = "wind",
+            accentColor = CrimsonKumkum
+        ),
+        FolkInstrument(
+            id = "inst_edakka",
+            name = "Edakka",
+            originState = "Kerala",
+            region = RegionFilter.SOUTH,
+            family = InstrumentFamily.PERCUSSION,
+            material = "Jackfruit wood hourglass, calfskin, colorful cotton cords",
+            description = "Known as the 'speaking drum', the Edakka sits under the left arm where gentle pressure changes string tension, spanning nearly a full musical octave.",
+            playingStyle = "Struck lightly with a slender bent stick in the right hand while the left hand modulates pitch fluidly.",
+            culturalRole = "Sopana Sangeetham, temple prayers, and Kathakali interludes",
+            demoScale = RagaScale.YAMAN,
+            demoBpm = 80,
+            voiceType = "percussion",
+            accentColor = PeacockTeal
+        ),
+        FolkInstrument(
+            id = "inst_algoza",
+            name = "Algoza",
+            originState = "Punjab & Rajasthan",
+            region = RegionFilter.NORTH,
+            family = InstrumentFamily.WIND,
+            material = "Paired bamboo flutes bound with wax & thread",
+            description = "Two beak flutes blown simultaneously: one provides an unwavering golden drone while the second dances through agile folk flourishes.",
+            playingStyle = "Continuous breath feeds both tubes at once, sculpting rapid grace notes over rustic melodies.",
+            culturalRole = "Bhangra, Mirasi ballads, and pastoral sunset gatherings",
+            demoScale = RagaScale.KAFI,
+            demoBpm = 118,
+            voiceType = "wind",
+            accentColor = ForestSage
+        ),
+        FolkInstrument(
+            id = "inst_pepa",
+            name = "Pepa",
+            originState = "Assam",
+            region = RegionFilter.NORTHEAST,
+            family = InstrumentFamily.WIND,
+            material = "Carved buffalo horn & bamboo reed pipe",
+            description = "Curved into a graceful crescent adorned with geometric markings, the Pepa's soaring pastoral tone announces the arrival of spring across Assam.",
+            playingStyle = "Fingered across small bamboo apertures while the horn bell projects warm, brassy harmonics.",
+            culturalRole = "Signature voice of Rongali Bihu dances and New Year greetings",
+            demoScale = RagaScale.PAHADI,
+            demoBpm = 126,
+            voiceType = "wind",
+            accentColor = TerracottaRose
+        ),
+        FolkInstrument(
+            id = "inst_dotara",
+            name = "Dotara",
+            originState = "West Bengal & Assam",
+            region = RegionFilter.EAST,
+            family = InstrumentFamily.STRING,
+            material = "Carved jackfruit wood, iguana/parchment head, 4 strings",
+            description = "Despite its name meaning 'two strings', most modern Dotaras carry four tuned steel strings producing bright, percussive melodic patterns.",
+            playingStyle = "Plucked briskly with a horn or wooden plectrum in rolling triplet patterns accompanying folk singing.",
+            culturalRole = "Baul, Bhatiali boatman songs, and Goalpariya folk ballads",
+            demoScale = RagaScale.DESH,
+            demoBpm = 102,
+            voiceType = "plucked",
+            accentColor = RoyalPurple
+        ),
+        FolkInstrument(
+            id = "inst_sarangi",
+            name = "Sarangi",
+            originState = "Rajasthan & North India",
+            region = RegionFilter.NORTH,
+            family = InstrumentFamily.MELODIC,
+            material = "Hollowed tun wood, parchment face, 35+ sympathetic strings",
+            description = "Celebrated as 'the instrument of a hundred colors', the Sarangi echoes the tenderness, sighs, and microtonal inflections of the human singing voice.",
+            playingStyle = "Bow draws across thick gut strings while fingernails slide against the side—never pressing directly onto a fretboard.",
+            culturalRole = "Accompanying folk legends, vocal recitals, and royal evenings",
+            demoScale = RagaScale.SHIVARANJANI,
+            demoBpm = 76,
+            voiceType = "bowed",
+            accentColor = PlumAccent
+        )
+    )
+
+    val festivals: List<FolkFestival> = listOf(
+        FolkFestival(
+            id = "fest_navratri",
+            name = "Navratri Garba",
+            month = "October",
+            season = SeasonFilter.AUTUMN,
+            region = RegionFilter.WEST,
+            state = "Gujarat",
+            summary = "Nine luminous nights honoring divine feminine energy with concentric folk dances, embroidered mirror-work attire, and communal drumming.",
+            musicAndDance = "Garba, Dandiya Raas, Aarti hymns accompanied by Dhol & Shehnai",
+            ritualHighlight = "Lighting the perforated earthen Garbo lamp at the heart of the circle",
+            accentColor = TerracottaRose,
+            artworkRes = R.drawable.art_festival_dance
+        ),
+        FolkFestival(
+            id = "fest_bihu",
+            name = "Rongali Bihu",
+            month = "April",
+            season = SeasonFilter.SPRING,
+            region = RegionFilter.NORTHEAST,
+            state = "Assam",
+            summary = "Assam's exuberant New Year celebrates blooming orchids, spring rains, and agricultural renewal with week-long songs and feasts.",
+            musicAndDance = "Bihu Dance, Husori courtyard songs with Pepa, Dhol & Gogona",
+            ritualHighlight = "Exchanging hand-woven white-and-red Gamosa scarves for respect",
+            accentColor = ForestSage,
+            artworkRes = R.drawable.art_festival_dance
+        ),
+        FolkFestival(
+            id = "fest_pongal",
+            name = "Pongal",
+            month = "January",
+            season = SeasonFilter.WINTER,
+            region = RegionFilter.SOUTH,
+            state = "Tamil Nadu",
+            summary = "A four-day gratitude festival honoring the Sun God, fertile earth, and cattle following the bountiful southern rice harvest.",
+            musicAndDance = "Nadaswaram dawn concerts, Oyilattam, Kummi clapping circles",
+            ritualHighlight = "Boiling sweet rice and jaggery until the earthen pot joyfully overflows",
+            accentColor = CrimsonKumkum,
+            artworkRes = R.drawable.art_south_temple
+        ),
+        FolkFestival(
+            id = "fest_pushkar",
+            name = "Pushkar Desert Fair",
+            month = "November",
+            season = SeasonFilter.AUTUMN,
+            region = RegionFilter.WEST,
+            state = "Rajasthan",
+            summary = "Beneath golden dunes and star-filled skies, Rajasthan gathers musicians, puppeteers, artisans, and travelers along sacred lake ghats.",
+            musicAndDance = "Manganiyar desert recitals, Kalbelia swirl dances, Kathputli puppetry",
+            ritualHighlight = "Floating glowing oil diyas across Pushkar Lake during Kartik Purnima",
+            accentColor = SaffronOchre,
+            artworkRes = R.drawable.art_rajasthan
+        ),
+        FolkFestival(
+            id = "fest_poush",
+            name = "Poush Mela",
+            month = "December",
+            season = SeasonFilter.WINTER,
+            region = RegionFilter.EAST,
+            state = "West Bengal",
+            summary = "An artistic winter fair founded in Santiniketan uniting mystic Baul singers, rural weavers, clay sculptors, and open-air choirs.",
+            musicAndDance = "Baul Akhra circles, Santhali tribal dances, Tagore folk fusions",
+            ritualHighlight = "Candle-lit dawn prayers beneath sprawling Chhatim trees",
+            accentColor = IndigoLotuses,
+            artworkRes = R.drawable.art_bengal_baul
+        ),
+        FolkFestival(
+            id = "fest_lohri",
+            name = "Lohri Bonfire",
+            month = "January",
+            season = SeasonFilter.WINTER,
+            region = RegionFilter.NORTH,
+            state = "Punjab",
+            summary = "Marking the passing of peak winter and longer sunny days, neighborhoods gather around crackling bonfires with folk warmth and laughter.",
+            musicAndDance = "Bhangra, Giddha circles, traditional Dulla Bhatti folk verses",
+            ritualHighlight = "Offering sesame, popcorn, and jaggery into the sacred hearth flame",
+            accentColor = AntiqueGold,
+            artworkRes = R.drawable.hero_folk_banner
+        ),
+        FolkFestival(
+            id = "fest_hornbill",
+            name = "Hornbill Festival",
+            month = "December",
+            season = SeasonFilter.WINTER,
+            region = RegionFilter.NORTHEAST,
+            state = "Nagaland",
+            summary = "Known as the 'Festival of Festivals', uniting Naga communities to share heroic chants, log-drum rhythms, weaving crafts, and heritage cuisine.",
+            musicAndDance = "Warrior folk chants, log drum ensembles, traditional circle dances",
+            ritualHighlight = "Traditional morung courtyards lit by glowing bamboo torches",
+            accentColor = RoyalPurple,
+            artworkRes = R.drawable.hero_folk_banner
+        ),
+        FolkFestival(
+            id = "fest_onam",
+            name = "Onam",
+            month = "August – September",
+            season = SeasonFilter.MONSOON,
+            region = RegionFilter.SOUTH,
+            state = "Kerala",
+            summary = "Kerala's lush post-monsoon harvest festival adorns every doorway with intricate floral pookalam carpets and festive riverboat songs.",
+            musicAndDance = "Thiruvathira Kali, Vallam Kali boat songs, Pulikali rhythm troupes",
+            ritualHighlight = "Sharing the grand twenty-six dish Sadya feast on fresh banana leaves",
+            accentColor = PeacockTeal,
+            artworkRes = R.drawable.art_south_temple
+        )
+    )
+
+    val quotes: List<CulturalQuote> = listOf(
+        CulturalQuote(
+            text = "Where words stop, the ektara remembers the heartbeat of the river and the stillness between stars.",
+            attribution = "Baul Folk Proverb",
+            region = "West Bengal"
+        ),
+        CulturalQuote(
+            text = "Every grain of desert sand carries a melody taught by the wind to the strings of the kamayacha.",
+            attribution = "Manganiyar Oral Tradition",
+            region = "Rajasthan"
+        ),
+        CulturalQuote(
+            text = "A village without a drum forgets its seasons; a festival with music turns strangers into kin.",
+            attribution = "Southern Folk Saying",
+            region = "Tamil Nadu"
+        ),
+        CulturalQuote(
+            text = "In the circle of Garba, no one leads and no one trails—every clap honors the rhythm we share.",
+            attribution = "Gujarat Cultural Saying",
+            region = "Gujarat"
+        )
+    )
+
+    val quizQuestions: List<QuizQuestion> = listOf(
+        QuizQuestion(
+            id = "q1",
+            question = "Which single-string lute is iconic to the wandering Baul mystic singers of Bengal?",
+            options = listOf("Kamayacha", "Ektara", "Pepa", "Algoza"),
+            correctIndex = 1,
+            explanation = "The Ektara ('one string') keeps hypnotic drone time while Baul singers perform songs about the inner divine."
+        ),
+        QuizQuestion(
+            id = "q2",
+            question = "Which buffalo-horn wind instrument heralds Assam's spring Rongali Bihu festival?",
+            options = listOf("Nadaswaram", "Tumbi", "Pepa", "Edakka"),
+            correctIndex = 2,
+            explanation = "Carved from buffalo horn and bamboo, the Pepa carries the bright pastoral call of spring across Assam."
+        ),
+        QuizQuestion(
+            id = "q3",
+            question = "Kerala's 'speaking drum', whose pitch bends nearly an octave under arm pressure, is the:",
+            options = listOf("Edakka", "Dholak", "Thavil", "Khartal"),
+            correctIndex = 0,
+            explanation = "The hourglass-shaped Edakka lets musicians modulate tension with their left arm to echo human vocal curves."
+        ),
+        QuizQuestion(
+            id = "q4",
+            question = "Pandavani is a dramatic epic storytelling tradition from which Indian state?",
+            options = listOf("Punjab", "Kerala", "Chhattisgarh", "Gujarat"),
+            correctIndex = 2,
+            explanation = "In Chhattisgarh's Pandavani, a storyteller narrates and enacts Mahabharata tales using a decorated tambura."
+        ),
+        QuizQuestion(
+            id = "q5",
+            question = "Which hereditary Rajasthani community plays the rare 17-string bowed Kamayacha?",
+            options = listOf("Manganiyar", "Santhali", "Giddha", "Kummi"),
+            correctIndex = 0,
+            explanation = "The Manganiyar musicians of western Rajasthan are famed guardians of the rich, circular-bodied Kamayacha."
+        )
+    )
+
+    fun trackById(id: String): FolkTrack? = tracks.find { it.id == id }
+    fun tracksForTradition(tradition: FolkTradition): List<FolkTrack> =
+        tracks.filter { it.state.equals(tradition.state, ignoreCase = true) || it.region == tradition.region }
+            .take(3)
+}

@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable-nodpi_art_festival_dance.jpg.flat",
+        "source": "com.melora.folk.app-main-49:/drawable-nodpi/art_festival_dance.jpg"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable-nodpi_art_south_temple.jpg.flat",
+        "source": "com.melora.folk.app-main-49:/drawable-nodpi/art_south_temple.jpg"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable-nodpi_hero_folk_banner.jpg.flat",
+        "source": "com.melora.folk.app-main-49:/drawable-nodpi/hero_folk_banner.jpg"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.melora.folk.app-main-49:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.melora.folk.app-main-49:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.melora.folk.app-main-49:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable-nodpi_art_bengal_baul.jpg.flat",
+        "source": "com.melora.folk.app-main-49:/drawable-nodpi/art_bengal_baul.jpg"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.melora.folk.app-main-49:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.melora.folk.app-debug-47:/drawable-nodpi_art_rajasthan.jpg.flat",
+        "source": "com.melora.folk.app-main-49:/drawable-nodpi/art_rajasthan.jpg"
+    }
+]

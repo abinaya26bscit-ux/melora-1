@@ -1,0 +1,18 @@
+R_DEF: Internal format may change without notice
+local
+color antique_gold
+color bright_gold
+color cream_canvas
+color royal_purple
+color velvet_purple
+drawable art_bengal_baul
+drawable art_festival_dance
+drawable art_rajasthan
+drawable art_south_temple
+drawable hero_folk_banner
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+style Theme.MELORA
