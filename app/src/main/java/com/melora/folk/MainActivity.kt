@@ -25,16 +25,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -52,20 +50,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.melora.folk.audio.FolkAudioEngine
 import com.melora.folk.data.FolkRepository
 import com.melora.folk.data.MeloraPreferences
 import com.melora.folk.model.FolkInstrument
 import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
-import com.melora.folk.model.UserPlaylist
 import com.melora.folk.ui.components.MiniPlayerBar
 import com.melora.folk.ui.screens.ExploreScreen
-import com.melora.folk.ui.screens.FestivalsScreen
 import com.melora.folk.ui.screens.HomeScreen
 import com.melora.folk.ui.screens.InstrumentsScreen
-import com.melora.folk.ui.screens.LibraryScreen
-import com.melora.folk.ui.sheets.CulturalQuizDialog
+import com.melora.folk.ui.screens.QuizScreen
 import com.melora.folk.ui.sheets.InstrumentDetailDialog
 import com.melora.folk.ui.sheets.NowPlayingSheet
 import com.melora.folk.ui.sheets.TraditionDetailDialog
@@ -77,7 +73,6 @@ import com.melora.folk.ui.theme.MeloraTheme
 import com.melora.folk.ui.theme.RoyalPurple
 import com.melora.folk.ui.theme.SandBorder
 import com.melora.folk.ui.theme.WarmAlabaster
-import java.util.UUID
 
 private enum class MeloraTab(
     val label: String,
@@ -86,9 +81,8 @@ private enum class MeloraTab(
 ) {
     HOME("Home", Icons.Filled.Home, Icons.Outlined.Home),
     EXPLORE("Explore", Icons.Filled.Explore, Icons.Outlined.Explore),
-    INSTRUMENTS("Sounds", Icons.Filled.MusicNote, Icons.Outlined.MusicNote),
-    FESTIVALS("Festivals", Icons.Filled.CalendarMonth, Icons.Outlined.CalendarMonth),
-    LIBRARY("Library", Icons.Filled.LibraryMusic, Icons.Outlined.LibraryMusic)
+    INSTRUMENTS("Instruments", Icons.Filled.MusicNote, Icons.Outlined.MusicNote),
+    QUIZ("Quiz", Icons.Filled.Quiz, Icons.Outlined.Quiz)
 }
 
 class MainActivity : ComponentActivity() {
@@ -128,11 +122,9 @@ private fun MeloraApp(
 
     var selectedTradition by remember { mutableStateOf<FolkTradition?>(null) }
     var selectedInstrument by remember { mutableStateOf<FolkInstrument?>(null) }
-    var showQuiz by remember { mutableStateOf(false) }
 
     var favoriteTrackIds by remember { mutableStateOf(prefs.loadFavoriteTracks()) }
     var bookmarkedTraditions by remember { mutableStateOf(prefs.loadBookmarkedTraditions()) }
-    var savedFestivals by remember { mutableStateOf(prefs.loadSavedFestivals()) }
     var playlists by remember { mutableStateOf(prefs.loadPlaylists()) }
     var bestQuizScore by remember { mutableStateOf(prefs.loadBestQuizScore()) }
 
@@ -187,14 +179,6 @@ private fun MeloraApp(
         prefs.saveBookmarkedTraditions(updated)
     }
 
-    fun toggleSaveFestival(id: String) {
-        val updated = savedFestivals.toMutableSet().apply {
-            if (!add(id)) remove(id)
-        }
-        savedFestivals = updated
-        prefs.saveSavedFestivals(updated)
-    }
-
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -246,7 +230,7 @@ private fun MeloraApp(
                     onToggleFavorite = ::toggleFavorite,
                     onSelectTradition = { selectedTradition = it },
                     onOpenExplore = { activeTab = MeloraTab.EXPLORE },
-                    onOpenQuiz = { showQuiz = true },
+                    onOpenQuiz = { activeTab = MeloraTab.QUIZ },
                     contentBottomPadding = bottomPad
                 )
 
@@ -264,49 +248,12 @@ private fun MeloraApp(
                     contentBottomPadding = bottomPad
                 )
 
-                MeloraTab.FESTIVALS -> FestivalsScreen(
-                    savedFestivalIds = savedFestivals,
-                    onToggleSaveFestival = ::toggleSaveFestival,
-                    contentBottomPadding = bottomPad
-                )
-
-                MeloraTab.LIBRARY -> LibraryScreen(
-                    currentTrackId = currentTrack?.id,
-                    isPlaying = isPlaying,
-                    favoriteTrackIds = favoriteTrackIds,
-                    bookmarkedTraditionIds = bookmarkedTraditions,
-                    savedFestivalIds = savedFestivals,
-                    playlists = playlists,
-                    bestQuizScore = bestQuizScore,
-                    onPlayTrack = { track ->
-                        queue = FolkRepository.tracks
-                        playTrack(track)
+                MeloraTab.QUIZ -> QuizScreen(
+                    bestScore = bestQuizScore,
+                    onQuizCompleted = { score ->
+                        prefs.saveBestQuizScore(score)
+                        bestQuizScore = prefs.loadBestQuizScore()
                     },
-                    onToggleFavorite = ::toggleFavorite,
-                    onCreatePlaylist = { name, desc ->
-                        val created = UserPlaylist(
-                            id = "pl_${UUID.randomUUID().toString().take(8)}",
-                            name = name,
-                            description = desc,
-                            trackIds = currentTrack?.let { listOf(it.id) } ?: emptyList()
-                        )
-                        playlists = listOf(created) + playlists
-                        prefs.savePlaylists(playlists)
-                    },
-                    onDeletePlaylist = { id ->
-                        playlists = playlists.filterNot { it.id == id }
-                        prefs.savePlaylists(playlists)
-                    },
-                    onPlayPlaylist = { pl ->
-                        val plTracks = pl.trackIds.mapNotNull { FolkRepository.trackById(it) }
-                        if (plTracks.isNotEmpty()) {
-                            queue = plTracks
-                            currentTrack = plTracks.first()
-                            audioEngine.playTrack(plTracks.first(), 0) { playNext() }
-                            showNowPlaying = true
-                        }
-                    },
-                    onOpenQuiz = { showQuiz = true },
                     contentBottomPadding = bottomPad
                 )
             }
@@ -365,16 +312,6 @@ private fun MeloraApp(
             onDismiss = { selectedInstrument = null }
         )
     }
-
-    if (showQuiz) {
-        CulturalQuizDialog(
-            onComplete = { score ->
-                prefs.saveBestQuizScore(score)
-                bestQuizScore = prefs.loadBestQuizScore()
-            },
-            onDismiss = { showQuiz = false }
-        )
-    }
 }
 
 @Composable
@@ -419,7 +356,8 @@ private fun MeloraBottomBar(
                     Text(
                         text = tab.label,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            letterSpacing = 0.2.sp
                         ),
                         color = if (selected) ChampagneGold else InkSecondary,
                         maxLines = 1
