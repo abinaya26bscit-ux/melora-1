@@ -49,11 +49,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.melora.folk.data.FolkRepository
+import com.melora.folk.model.FolkInstrument
+import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
 import com.melora.folk.model.RegionFilter
 import com.melora.folk.ui.components.GoldBadge
 import com.melora.folk.ui.components.MeloraFilterChip
+import com.melora.folk.ui.components.MeloraSearchBar
+import com.melora.folk.ui.components.MeloraSearchResultsPanel
+import com.melora.folk.ui.components.SearchQuickSuggestions
 import com.melora.folk.ui.components.SectionHeader
+import com.melora.folk.ui.components.performMeloraSearch
 import com.melora.folk.ui.theme.AntiqueGold
 import com.melora.folk.ui.theme.BrightGold
 import com.melora.folk.ui.theme.ChampagneGold
@@ -71,12 +77,22 @@ import com.melora.folk.ui.theme.WarmAlabaster
 @Composable
 fun ExploreScreen(
     bookmarkedTraditions: Set<String>,
+    currentTrackId: String?,
+    isPlaying: Boolean,
+    favoriteTrackIds: Set<String>,
+    previewingInstrumentId: String?,
     onToggleBookmarkTradition: (String) -> Unit,
     onSelectTradition: (FolkTradition) -> Unit,
+    onPlayTrack: (FolkTrack) -> Unit,
+    onToggleFavorite: (String) -> Unit,
+    onSelectInstrument: (FolkInstrument) -> Unit,
+    onPreviewInstrument: (FolkInstrument) -> Unit,
     contentBottomPadding: PaddingValues
 ) {
     var query by remember { mutableStateOf("") }
     var selectedRegion by remember { mutableStateOf(RegionFilter.ALL) }
+    val searchResults = remember(query) { performMeloraSearch(query) }
+    val isSearching = query.isNotBlank()
 
     val filteredTraditions = remember(query, selectedRegion) {
         FolkRepository.traditions.filter { item ->
@@ -125,44 +141,45 @@ fun ExploreScreen(
             }
         }
 
-        // Modern Search Bar
+        // Modern Search Bar (Songs, States, Instruments, Dances, Artists)
         item {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = {
-                    Text(
-                        "Search Baul, Rajasthan, Ektara, Garba…",
-                        color = InkSecondary.copy(alpha = 0.7f),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                },
-                leadingIcon = {
-                    Icon(Icons.Filled.Search, contentDescription = null, tint = AntiqueGold)
-                },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
-                            Icon(Icons.Filled.Close, contentDescription = "Clear", tint = InkSecondary)
-                        }
-                    }
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(18.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = WarmAlabaster,
-                    unfocusedContainerColor = WarmAlabaster,
-                    focusedBorderColor = AntiqueGold,
-                    unfocusedBorderColor = SandBorder,
-                    focusedTextColor = InkPrimary,
-                    unfocusedTextColor = InkPrimary
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MeloraSearchBar(
+                    query = query,
+                    onQueryChange = { query = it },
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+                if (!isSearching) {
+                    SearchQuickSuggestions(onPickSuggestion = { query = it })
+                }
+            }
         }
 
+        if (isSearching) {
+            item {
+                MeloraSearchResultsPanel(
+                    query = query,
+                    results = searchResults,
+                    currentTrackId = currentTrackId,
+                    isPlaying = isPlaying,
+                    favoriteTrackIds = favoriteTrackIds,
+                    previewingInstrumentId = previewingInstrumentId,
+                    onClearSearch = { query = "" },
+                    onPlayTrack = onPlayTrack,
+                    onToggleFavorite = onToggleFavorite,
+                    onSelectState = { state ->
+                        query = ""
+                        selectedRegion = state.region
+                    },
+                    onSelectInstrument = onSelectInstrument,
+                    onPreviewInstrument = onPreviewInstrument,
+                    onSelectDance = onSelectTradition,
+                    onSelectArtist = { artist ->
+                        FolkRepository.trackById(artist.linkedTrackId)?.let(onPlayTrack)
+                    }
+                )
+            }
+        } else {
         // Cultural Atlas Region Cards Grid
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -278,6 +295,7 @@ fun ExploreScreen(
                     modifier = Modifier.padding(horizontal = 20.dp)
                 )
             }
+        }
         }
     }
 }

@@ -222,6 +222,7 @@ private fun MeloraApp(
                     currentTrackId = currentTrack?.id,
                     isPlaying = isPlaying,
                     favoriteTrackIds = favoriteTrackIds,
+                    previewingInstrumentId = previewingInstrumentId,
                     bestQuizScore = bestQuizScore,
                     onPlayTrack = { track ->
                         queue = FolkRepository.tracks
@@ -229,6 +230,8 @@ private fun MeloraApp(
                     },
                     onToggleFavorite = ::toggleFavorite,
                     onSelectTradition = { selectedTradition = it },
+                    onSelectInstrument = { selectedInstrument = it },
+                    onPreviewInstrument = { inst -> audioEngine.previewInstrument(inst) },
                     onOpenExplore = { activeTab = MeloraTab.EXPLORE },
                     onOpenQuiz = { activeTab = MeloraTab.QUIZ },
                     contentBottomPadding = bottomPad
@@ -236,8 +239,19 @@ private fun MeloraApp(
 
                 MeloraTab.EXPLORE -> ExploreScreen(
                     bookmarkedTraditions = bookmarkedTraditions,
+                    currentTrackId = currentTrack?.id,
+                    isPlaying = isPlaying,
+                    favoriteTrackIds = favoriteTrackIds,
+                    previewingInstrumentId = previewingInstrumentId,
                     onToggleBookmarkTradition = ::toggleBookmarkTradition,
                     onSelectTradition = { selectedTradition = it },
+                    onPlayTrack = { track ->
+                        queue = FolkRepository.tracks
+                        playTrack(track)
+                    },
+                    onToggleFavorite = ::toggleFavorite,
+                    onSelectInstrument = { selectedInstrument = it },
+                    onPreviewInstrument = { inst -> audioEngine.previewInstrument(inst) },
                     contentBottomPadding = bottomPad
                 )
 

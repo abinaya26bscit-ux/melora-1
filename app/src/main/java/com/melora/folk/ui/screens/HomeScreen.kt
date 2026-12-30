@@ -61,6 +61,7 @@ import com.melora.folk.R
 import com.melora.folk.data.FolkRepository
 import com.melora.folk.model.FeaturedArtist
 import com.melora.folk.model.FolkCategory
+import com.melora.folk.model.FolkInstrument
 import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
 import com.melora.folk.model.PopularState
@@ -69,7 +70,11 @@ import com.melora.folk.ui.components.FolkTrackCard
 import com.melora.folk.ui.components.GoldBadge
 import com.melora.folk.ui.components.MandalaOrnament
 import com.melora.folk.ui.components.MeloraFilterChip
+import com.melora.folk.ui.components.MeloraSearchBar
+import com.melora.folk.ui.components.MeloraSearchResultsPanel
+import com.melora.folk.ui.components.SearchQuickSuggestions
 import com.melora.folk.ui.components.SectionHeader
+import com.melora.folk.ui.components.performMeloraSearch
 import com.melora.folk.ui.theme.AntiqueGold
 import com.melora.folk.ui.theme.BrightGold
 import com.melora.folk.ui.theme.ChampagneGold
@@ -91,16 +96,23 @@ fun HomeScreen(
     currentTrackId: String?,
     isPlaying: Boolean,
     favoriteTrackIds: Set<String>,
+    previewingInstrumentId: String?,
     bestQuizScore: Int,
     onPlayTrack: (FolkTrack) -> Unit,
     onToggleFavorite: (String) -> Unit,
     onSelectTradition: (FolkTradition) -> Unit,
+    onSelectInstrument: (FolkInstrument) -> Unit,
+    onPreviewInstrument: (FolkInstrument) -> Unit,
     onOpenExplore: () -> Unit,
     onOpenQuiz: () -> Unit,
     contentBottomPadding: PaddingValues
 ) {
+    var searchQuery by remember { mutableStateOf("") }
     var selectedRegion by remember { mutableStateOf(RegionFilter.ALL) }
     var selectedCategoryId by remember { mutableStateOf<String?>(null) }
+
+    val searchResults = remember(searchQuery) { performMeloraSearch(searchQuery) }
+    val isSearching = searchQuery.isNotBlank()
 
     val greeting = remember {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
@@ -205,6 +217,46 @@ fun HomeScreen(
             }
         }
 
+        // 1b. Global Working Search Bar (Songs, States, Instruments, Dances, Artists)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MeloraSearchBar(
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+                if (!isSearching) {
+                    SearchQuickSuggestions(onPickSuggestion = { searchQuery = it })
+                }
+            }
+        }
+
+        if (isSearching) {
+            item {
+                MeloraSearchResultsPanel(
+                    query = searchQuery,
+                    results = searchResults,
+                    currentTrackId = currentTrackId,
+                    isPlaying = isPlaying,
+                    favoriteTrackIds = favoriteTrackIds,
+                    previewingInstrumentId = previewingInstrumentId,
+                    onClearSearch = { searchQuery = "" },
+                    onPlayTrack = onPlayTrack,
+                    onToggleFavorite = onToggleFavorite,
+                    onSelectState = { state ->
+                        searchQuery = ""
+                        selectedCategoryId = null
+                        selectedRegion = state.region
+                    },
+                    onSelectInstrument = onSelectInstrument,
+                    onPreviewInstrument = onPreviewInstrument,
+                    onSelectDance = onSelectTradition,
+                    onSelectArtist = { artist ->
+                        FolkRepository.trackById(artist.linkedTrackId)?.let(onPlayTrack)
+                    }
+                )
+            }
+        } else {
         // 2. Attractive Welcome Hero with Realistic Live Performance Photo
         item {
             Surface(
@@ -583,6 +635,7 @@ fun HomeScreen(
                 onFavoriteClick = { onToggleFavorite(track.id) },
                 modifier = Modifier.padding(horizontal = 20.dp)
             )
+        }
         }
     }
 }
