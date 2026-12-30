@@ -16,6 +16,7 @@ import com.melora.folk.model.RegionFilter
 import com.melora.folk.model.SeasonFilter
 import com.melora.folk.model.TalaPattern
 import com.melora.folk.model.TamilNaduGenreInfo
+import com.melora.folk.model.TamilNaduInstrument
 import com.melora.folk.model.TamilNaduStyleFilter
 import com.melora.folk.ui.theme.AntiqueGold
 import com.melora.folk.ui.theme.CrimsonKumkum
@@ -941,6 +942,94 @@ object FolkRepository {
             demoVoiceType = "nadaswaram",
             photoRes = R.drawable.photo_south_nadaswaram_perf,
             accentColor = CrimsonKumkum
+        )
+    )
+
+    val tamilNaduInstruments: List<TamilNaduInstrument> = listOf(
+        TamilNaduInstrument(
+            id = "tni_parai",
+            name = "Parai",
+            tamilName = "பறை",
+            category = "Percussion • Frame Drum",
+            originRegion = "Pan-Tamil Nadu (Madurai, Chennai, Kongu)",
+            materials = "Circular neem/poovarasu wood rim, taut calfskin membrane, bamboo kucchi sticks",
+            description = "The Parai is one of the oldest known percussion instruments of Tamil Nadu. Its shallow circular frame projects sharp, commanding resonant strikes layered with brisk counter-beats and soaring double-stick rolls.",
+            history = "Celebrated in classical Sangam literature over 2,000 years ago, the Parai served as the voice of ancient communities — announcing news, marking celebrations, awakening warriors, and leading temple festivities. Today Parai collectives preserve it as a proud living emblem of Tamil identity.",
+            playingTechnique = "Hung across the shoulder or gripped in the left hand with a strap; struck with a thicker wooden stick (adi kucchi) and a slender bamboo splinter stick (sindhu kucchi) for crisp alternating patterns.",
+            culturalRole = "Parai Attam dances, village festivals, cultural processions, and spiritual gatherings",
+            demoScale = RagaScale.SHIVARANJANI,
+            demoBpm = 132,
+            demoVoiceType = "parai",
+            photoRes = R.drawable.photo_inst_parai,
+            accentColor = TerracottaRose
+        ),
+        TamilNaduInstrument(
+            id = "tni_thavil",
+            name = "Thavil",
+            tamilName = "தவில்",
+            category = "Percussion • Barrel Drum",
+            originRegion = "Thanjavur, Madurai & Temple Towns",
+            materials = "Carved jackfruit wood shell, cow & buffalo skin heads, laced leather/hemp hoops",
+            description = "A powerful double-headed barrel drum renowned for explosive tonal contrast: its right head delivers razor-sharp rhythmic snaps while its larger left head booms with deep, resonant temple authority.",
+            history = "Developed alongside the Nadaswaram inside Tamil Nadu's grand Chola-era temples, the Thavil reached extraordinary rhythmic complexity through hereditary Vidwan lineages in Thanjavur, Tiruvarur, and Nagapattinam.",
+            playingTechnique = "Slung diagonally across the shoulder; the left bass head is struck with a curved wooden stick while the right treble head is played with bare fingers capped in hardened rice-flour/cloth thimbles (koodu).",
+            culturalRole = "Indispensable companion to Nadaswaram in temple processions, weddings, and auspicious concerts",
+            demoScale = RagaScale.BHAIRAV,
+            demoBpm = 112,
+            demoVoiceType = "nadaswaram",
+            photoRes = R.drawable.photo_inst_thavil,
+            accentColor = AntiqueGold
+        ),
+        TamilNaduInstrument(
+            id = "tni_nadaswaram",
+            name = "Nadaswaram",
+            tamilName = "நாதஸ்வரம்",
+            category = "Wind • Double Reed",
+            originRegion = "Thanjavur, Tiruvarur & South India",
+            materials = "Aged aachaa wood tubular body, detachable flared brass bell, woven double reed (seevali)",
+            description = "Often hailed as the world's most resonant classical-folk wind instrument, the Nadaswaram pours golden, soaring melodies capable of carrying gracefully across crowded temple courtyards and open village skies.",
+            history = "Mentioned in medieval Tamil texts and perfected in Thanjavur courts, the Nadaswaram bridges classical Carnatic ragas with vibrant folk processions. Traditionally draped with fragrant white jasmine garlands during festivals.",
+            playingTechnique = "Played using circular breathing to sustain sweeping, uninterrupted phrases filled with delicate South Indian gamaka oscillations and brisk finger-hole articulation.",
+            culturalRole = "Auspicious dawn temple concerts (Thiruppavai/Mallari), weddings, and harvest processions",
+            demoScale = RagaScale.BHAIRAV,
+            demoBpm = 98,
+            demoVoiceType = "nadaswaram",
+            photoRes = R.drawable.photo_inst_nadaswaram,
+            accentColor = CrimsonKumkum
+        ),
+        TamilNaduInstrument(
+            id = "tni_urumi",
+            name = "Urumi",
+            tamilName = "உருமி மேளம்",
+            category = "Percussion • Hourglass Drum",
+            originRegion = "Southern & Central Tamil Nadu",
+            materials = "Hollowed wooden waisted body, double animal-skin heads, corded tension ropes, curved stick",
+            description = "An expressive hourglass-shaped drum famed for its unmistakable sliding, vocal-like tonal bends. Its twin laced heads produce hypnotic pulsing waves central to energetic Urumi Melam ensembles.",
+            history = "Deeply rooted in rural Tamil temple traditions and Devarattam heritage, Urumi Melam evolved as a dynamic folk percussion ensemble uniting drummers, wind pipes, and spirited dancers during Amman and village deity festivals.",
+            playingTechnique = "Slung across the chest with a shoulder strap; the player strikes one face using a bent stick while drawing subtle pressure and friction strokes across the opposite tensioned head to bend pitch fluidly.",
+            culturalRole = "Urumi Melam, Devarattam folk dance, and celebratory temple festival nights",
+            demoScale = RagaScale.YAMAN,
+            demoBpm = 118,
+            demoVoiceType = "villu",
+            photoRes = R.drawable.photo_inst_urumi,
+            accentColor = PeacockTeal
+        ),
+        TamilNaduInstrument(
+            id = "tni_thappu",
+            name = "Thappu",
+            tamilName = "தப்பு",
+            category = "Percussion • Folk Frame Drum",
+            originRegion = "Rural & Urban Tamil Nadu",
+            materials = "Seasoned wooden hoop rim, tightly stretched skin head, slender bamboo beating stick",
+            description = "Closely tied to the Parai family, the Thappu is the exuberant circular drum that gives 'Thappattam' its name. Lightweight and intensely rhythmic, its bright open tone gets entire village streets clapping and dancing instantly.",
+            history = "Used for centuries across agricultural fairs, street theater (Therukoothu), and joyful community milestones, the Thappu passed orally from elders to youth, turning complex syncopated pulses into shared celebration.",
+            playingTechnique = "Held upright with one hand tucked against the inner rim while the other hand snaps agile rhythmic patterns, rolls, and accented rim taps using thin bamboo sticks.",
+            culturalRole = "Thappattam folk dance, Koothu performances, harvest festivals, and public celebrations",
+            demoScale = RagaScale.KAFI,
+            demoBpm = 128,
+            demoVoiceType = "parai",
+            photoRes = R.drawable.photo_inst_thappu,
+            accentColor = SaffronOchre
         )
     )
 

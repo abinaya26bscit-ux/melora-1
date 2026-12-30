@@ -200,3 +200,22 @@ data class TamilNaduGenreInfo(
     @DrawableRes val photoRes: Int,
     val accentColor: Color
 )
+
+@Immutable
+data class TamilNaduInstrument(
+    val id: String,
+    val name: String,
+    val tamilName: String,
+    val category: String,
+    val originRegion: String,
+    val materials: String,
+    val description: String,
+    val history: String,
+    val playingTechnique: String,
+    val culturalRole: String,
+    val demoScale: RagaScale,
+    val demoBpm: Int,
+    val demoVoiceType: String,
+    @DrawableRes val photoRes: Int,
+    val accentColor: Color
+)

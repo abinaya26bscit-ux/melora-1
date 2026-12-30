@@ -86,6 +86,7 @@ fun TamilNaduScreen(
     favoriteTrackIds: Set<String>,
     onPlayTrack: (FolkTrack) -> Unit,
     onToggleFavorite: (String) -> Unit,
+    onOpenTamilNaduInstruments: () -> Unit,
     onBack: () -> Unit,
     contentBottomPadding: PaddingValues
 ) {
@@ -250,6 +251,59 @@ fun TamilNaduScreen(
                             color = ChampagneGold.copy(alpha = 0.92f),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+
+        // Shortcut Card to Separate Tamil Nadu Instruments Page
+        item {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .clickable(onClick = onOpenTamilNaduInstruments),
+                shape = RoundedCornerShape(20.dp),
+                color = RoyalPurple,
+                border = BorderStroke(1.2.dp, BrightGold.copy(alpha = 0.65f)),
+                shadowElevation = 4.dp
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.photo_inst_thavil),
+                        contentDescription = "Tamil Nadu instruments",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(54.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Tamil Nadu Instrument Gallery",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = InkOnDark
+                        )
+                        Text(
+                            text = "Parai • Thavil • Nadaswaram • Urumi • Thappu",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ChampagneGold
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = BrightGold
+                    ) {
+                        Text(
+                            text = "Open →",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = VelvetNight,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                     }
                 }

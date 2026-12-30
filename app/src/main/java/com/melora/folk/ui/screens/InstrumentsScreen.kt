@@ -1,6 +1,7 @@
 package com.melora.folk.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,9 +22,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,9 +38,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.melora.folk.R
 import com.melora.folk.data.FolkRepository
 import com.melora.folk.model.FolkInstrument
 import com.melora.folk.model.InstrumentFamily
@@ -65,6 +69,7 @@ fun InstrumentsScreen(
     previewingInstrumentId: String?,
     onPreviewInstrument: (FolkInstrument) -> Unit,
     onSelectInstrument: (FolkInstrument) -> Unit,
+    onOpenTamilNaduInstruments: () -> Unit,
     contentBottomPadding: PaddingValues
 ) {
     var selectedFamily by remember { mutableStateOf(InstrumentFamily.ALL) }
@@ -96,6 +101,78 @@ fun InstrumentsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkSecondary
                 )
+            }
+        }
+
+        // Dedicated Tamil Nadu Folk Instruments Spotlight Banner
+        item {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .clickable(onClick = onOpenTamilNaduInstruments),
+                shape = RoundedCornerShape(24.dp),
+                color = VelvetNight,
+                border = BorderStroke(1.3.dp, BrightGold.copy(alpha = 0.7f)),
+                shadowElevation = 6.dp
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(152.dp)
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.photo_inst_nadaswaram),
+                        contentDescription = "Tamil Nadu folk instruments",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        VelvetNight.copy(alpha = 0.94f),
+                                        VelvetNight.copy(alpha = 0.72f),
+                                        VelvetNight.copy(alpha = 0.25f)
+                                    )
+                                )
+                            )
+                    )
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .padding(16.dp)
+                            .fillMaxWidth(0.75f)
+                    ) {
+                        GoldBadge(text = "DEDICATED GALLERY", onDark = true)
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "Tamil Nadu Instruments",
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            color = InkOnDark
+                        )
+                        Text(
+                            text = "Parai • Thavil • Nadaswaram • Urumi • Thappu",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ChampagneGold
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = BrightGold
+                        ) {
+                            Text(
+                                text = "View Photos & History →",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = VelvetNight,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                            )
+                        }
+                    }
+                }
             }
         }
 
@@ -252,7 +329,7 @@ private fun InstrumentCard(
                     border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.65f))
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.VolumeUp,
+                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                         contentDescription = "Preview sound",
                         tint = RoyalPurple,
                         modifier = Modifier

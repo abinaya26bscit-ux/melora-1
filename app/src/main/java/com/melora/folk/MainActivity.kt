@@ -57,11 +57,14 @@ import com.melora.folk.data.MeloraPreferences
 import com.melora.folk.model.FolkInstrument
 import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
+import com.melora.folk.model.InstrumentFamily
+import com.melora.folk.model.RegionFilter
 import com.melora.folk.ui.components.MiniPlayerBar
 import com.melora.folk.ui.screens.ExploreScreen
 import com.melora.folk.ui.screens.HomeScreen
 import com.melora.folk.ui.screens.InstrumentsScreen
 import com.melora.folk.ui.screens.QuizScreen
+import com.melora.folk.ui.screens.TamilNaduInstrumentsScreen
 import com.melora.folk.ui.screens.TamilNaduScreen
 import com.melora.folk.ui.sheets.InstrumentDetailDialog
 import com.melora.folk.ui.sheets.NowPlayingSheet
@@ -124,6 +127,7 @@ private fun MeloraApp(
     var selectedTradition by remember { mutableStateOf<FolkTradition?>(null) }
     var selectedInstrument by remember { mutableStateOf<FolkInstrument?>(null) }
     var showTamilNaduSection by remember { mutableStateOf(false) }
+    var showTamilNaduInstruments by remember { mutableStateOf(false) }
 
     var favoriteTrackIds by remember { mutableStateOf(prefs.loadFavoriteTracks()) }
     var bookmarkedTraditions by remember { mutableStateOf(prefs.loadBookmarkedTraditions()) }
@@ -210,6 +214,7 @@ private fun MeloraApp(
                     activeTab = activeTab,
                     onSelectTab = {
                         showTamilNaduSection = false
+                        showTamilNaduInstruments = false
                         activeTab = it
                     }
                 )
@@ -217,7 +222,32 @@ private fun MeloraApp(
         }
     ) { innerPadding ->
         val bottomPad = PaddingValues(bottom = innerPadding.calculateBottomPadding())
-        if (showTamilNaduSection) {
+        if (showTamilNaduInstruments) {
+            TamilNaduInstrumentsScreen(
+                previewingInstrumentId = previewingInstrumentId,
+                onPreviewInstrument = { tni ->
+                    audioEngine.previewInstrument(
+                        FolkInstrument(
+                            id = tni.id,
+                            name = tni.name,
+                            originState = tni.originRegion,
+                            region = RegionFilter.SOUTH,
+                            family = if (tni.demoVoiceType == "nadaswaram") InstrumentFamily.WIND else InstrumentFamily.PERCUSSION,
+                            material = tni.materials,
+                            description = tni.description,
+                            playingStyle = tni.playingTechnique,
+                            culturalRole = tni.culturalRole,
+                            demoScale = tni.demoScale,
+                            demoBpm = tni.demoBpm,
+                            voiceType = tni.demoVoiceType,
+                            accentColor = tni.accentColor
+                        )
+                    )
+                },
+                onBack = { showTamilNaduInstruments = false },
+                contentBottomPadding = bottomPad
+            )
+        } else if (showTamilNaduSection) {
             TamilNaduScreen(
                 currentTrackId = currentTrack?.id,
                 isPlaying = isPlaying,
@@ -228,6 +258,7 @@ private fun MeloraApp(
                     showNowPlaying = true
                 },
                 onToggleFavorite = ::toggleFavorite,
+                onOpenTamilNaduInstruments = { showTamilNaduInstruments = true },
                 onBack = { showTamilNaduSection = false },
                 contentBottomPadding = bottomPad
             )
@@ -280,6 +311,7 @@ private fun MeloraApp(
                     previewingInstrumentId = previewingInstrumentId,
                     onPreviewInstrument = { inst -> audioEngine.previewInstrument(inst) },
                     onSelectInstrument = { selectedInstrument = it },
+                    onOpenTamilNaduInstruments = { showTamilNaduInstruments = true },
                     contentBottomPadding = bottomPad
                 )
 
