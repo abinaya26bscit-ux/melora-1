@@ -219,3 +219,25 @@ data class TamilNaduInstrument(
     @DrawableRes val photoRes: Int,
     val accentColor: Color
 )
+
+enum class PunjabStyleFilter(val label: String) {
+    ALL("All"),
+    BHANGRA("Bhangra"),
+    BOLIYAN("Boliyan"),
+    FOLK("Folk Songs")
+}
+
+@Immutable
+data class PunjabGenreInfo(
+    val id: String,
+    val style: PunjabStyleFilter,
+    val title: String,
+    val punjabiSubtitle: String,
+    val era: String,
+    val description: String,
+    val history: String,
+    val instruments: List<String>,
+    val culturalHighlight: String,
+    @DrawableRes val photoRes: Int,
+    val accentColor: Color
+)

@@ -63,6 +63,7 @@ import com.melora.folk.ui.components.MiniPlayerBar
 import com.melora.folk.ui.screens.ExploreScreen
 import com.melora.folk.ui.screens.HomeScreen
 import com.melora.folk.ui.screens.InstrumentsScreen
+import com.melora.folk.ui.screens.PunjabScreen
 import com.melora.folk.ui.screens.QuizScreen
 import com.melora.folk.ui.screens.TamilNaduInstrumentsScreen
 import com.melora.folk.ui.screens.TamilNaduScreen
@@ -128,6 +129,7 @@ private fun MeloraApp(
     var selectedInstrument by remember { mutableStateOf<FolkInstrument?>(null) }
     var showTamilNaduSection by remember { mutableStateOf(false) }
     var showTamilNaduInstruments by remember { mutableStateOf(false) }
+    var showPunjabSection by remember { mutableStateOf(false) }
 
     var favoriteTrackIds by remember { mutableStateOf(prefs.loadFavoriteTracks()) }
     var bookmarkedTraditions by remember { mutableStateOf(prefs.loadBookmarkedTraditions()) }
@@ -215,6 +217,7 @@ private fun MeloraApp(
                     onSelectTab = {
                         showTamilNaduSection = false
                         showTamilNaduInstruments = false
+                        showPunjabSection = false
                         activeTab = it
                     }
                 )
@@ -262,6 +265,20 @@ private fun MeloraApp(
                 onBack = { showTamilNaduSection = false },
                 contentBottomPadding = bottomPad
             )
+        } else if (showPunjabSection) {
+            PunjabScreen(
+                currentTrackId = currentTrack?.id,
+                isPlaying = isPlaying,
+                favoriteTrackIds = favoriteTrackIds,
+                onPlayTrack = { track ->
+                    queue = FolkRepository.punjabTracks()
+                    playTrack(track)
+                    showNowPlaying = true
+                },
+                onToggleFavorite = ::toggleFavorite,
+                onBack = { showPunjabSection = false },
+                contentBottomPadding = bottomPad
+            )
         } else {
         AnimatedContent(
             targetState = activeTab,
@@ -286,6 +303,7 @@ private fun MeloraApp(
                     onOpenExplore = { activeTab = MeloraTab.EXPLORE },
                     onOpenQuiz = { activeTab = MeloraTab.QUIZ },
                     onOpenTamilNadu = { showTamilNaduSection = true },
+                    onOpenPunjab = { showPunjabSection = true },
                     contentBottomPadding = bottomPad
                 )
 

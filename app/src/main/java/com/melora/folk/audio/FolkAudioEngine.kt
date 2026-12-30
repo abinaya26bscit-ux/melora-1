@@ -296,6 +296,9 @@ class FolkAudioEngine {
                     val triggerMel = when (track.voiceType) {
                         "parai" -> stepInBar == 0 || stepInBar == 6 || stepInBar == 12
                         "villu" -> stepInBar % 4 == 0 || stepInBar == 10 || stepInBar == 14
+                        "bhangra" -> stepInBar % 2 == 0 || stepInBar == 3 || stepInBar == 11
+                        "boliyan" -> stepInBar % 2 == 0 && stepInBar != 14
+                        "punjab_folk" -> stepInBar % 2 == 0 && (stepInBar != 6)
                         "gaana" -> stepInBar % 2 == 0 && (stepInBar != 6 && stepInBar != 14)
                         "nadaswaram", "wind" -> stepInBar % 4 == 0 || stepInBar == 6 || stepInBar == 10 || stepInBar == 14
                         else -> stepInBar % 2 == 0 && rng.nextFloat() < 0.85f
@@ -305,10 +308,22 @@ class FolkAudioEngine {
                         val deg = melody[noteSlot % melody.size]
                         val semi = scale.intervalsSemitones[deg % scale.intervalsSemitones.size]
                         targetFreq = root * 2.0.pow(semi / 12.0)
-                        if (track.voiceType == "plucked" || track.voiceType == "villu") {
-                            val brightness = if (track.voiceType == "villu") 0.88 else 0.72
-                            val decay = if (track.voiceType == "villu") 0.9955f else 0.9945f
-                            val octaveMul = if (track.voiceType == "villu") 0.5 else 1.0
+                        if (track.voiceType == "plucked" || track.voiceType == "villu" || track.voiceType == "bhangra") {
+                            val brightness = when (track.voiceType) {
+                                "bhangra" -> 0.94
+                                "villu" -> 0.88
+                                else -> 0.72
+                            }
+                            val decay = when (track.voiceType) {
+                                "bhangra" -> 0.992f
+                                "villu" -> 0.9955f
+                                else -> 0.9945f
+                            }
+                            val octaveMul = when (track.voiceType) {
+                                "villu" -> 0.5
+                                "bhangra" -> 2.0
+                                else -> 1.0
+                            }
                             melodyString.pluck(targetFreq * octaveMul, brightness, decay)
                         }
                         melEnvAge = 0.0
@@ -332,6 +347,7 @@ class FolkAudioEngine {
                 // Smooth South Indian gamaka portamento glide
                 val glideSpeed = when (track.voiceType) {
                     "nadaswaram" -> 0.0045
+                    "punjab_folk", "boliyan" -> 0.0075
                     "bowed" -> 0.0038
                     "gaana" -> 0.0065
                     else -> 0.02
@@ -359,6 +375,24 @@ class FolkAudioEngine {
                         melPhase += 2.0 * PI * curFreq / sampleRate
                         val hum = sin(melPhase) * exp(-melEnvAge * 3.0) * 0.14
                         bowString + hum
+                    }
+                    "bhangra" -> {
+                        val tumbi = melodyString.nextSample() * 0.52
+                        val algozaVib = 1.0 + 0.0045 * sin(2.0 * PI * 5.8 * t)
+                        melPhase += 2.0 * PI * curFreq * algozaVib / sampleRate
+                        val env = (melEnvAge / 0.018).coerceIn(0.0, 1.0) * exp(-melEnvAge * 2.6)
+                        val algozaAccent = (sin(melPhase) * 0.5 + sin(melPhase * 2.0) * 0.18) * env * 0.13
+                        tumbi + algozaAccent
+                    }
+                    "boliyan", "punjab_folk" -> {
+                        val vib = 1.0 + 0.0055 * sin(2.0 * PI * 5.6 * t)
+                        melPhase += 2.0 * PI * curFreq * vib / sampleRate
+                        reedPhase2 += 2.0 * PI * (root * 1.0) / sampleRate
+                        val melodyFlute = (sin(melPhase) * 0.52 + sin(melPhase * 2.0) * 0.22 + sin(melPhase * 3.0) * 0.07)
+                        val droneFlute = (sin(reedPhase2) * 0.18 + sin(reedPhase2 * 2.0) * 0.06)
+                        val breath = (rng.nextDouble() * 2.0 - 1.0) * exp(-melEnvAge * 24.0) * 0.09
+                        val env = (melEnvAge / 0.022).coerceIn(0.0, 1.0) * exp(-melEnvAge * 1.8)
+                        (melodyFlute + breath) * env * 0.30 + droneFlute * 0.22
                     }
                     "gaana" -> {
                         // Warm detuned Harmonium free-reed chord + expressive vocal line
@@ -507,6 +541,68 @@ class FolkAudioEngine {
                         onBell(0.75)
                     }
                     14 -> hits.add(DrumHit(t, 198.0, 40.0, 22.0, 0.22, 0.12))
+                }
+            }
+
+            "bhangra" -> {
+                when (step) {
+                    0 -> {
+                        hits.add(DrumHit(t, 72.0, 62.0, 9.0, 0.62, 0.12, rimFreq = 165.0))
+                        hits.add(DrumHit(t, 224.0, 52.0, 22.0, 0.32, 0.26, rimFreq = 460.0))
+                    }
+                    3 -> hits.add(DrumHit(t, 232.0, 48.0, 24.0, 0.34, 0.24))
+                    4 -> {
+                        hits.add(DrumHit(t, 82.0, 54.0, 11.0, 0.46, 0.10))
+                        onBell(0.75)
+                    }
+                    6 -> hits.add(DrumHit(t, 238.0, 45.0, 22.0, 0.38, 0.28, rimFreq = 470.0))
+                    8 -> {
+                        hits.add(DrumHit(t, 74.0, 66.0, 9.2, 0.60, 0.14, rimFreq = 170.0))
+                        hits.add(DrumHit(t, 226.0, 50.0, 22.0, 0.30, 0.24))
+                    }
+                    11 -> hits.add(DrumHit(t, 234.0, 46.0, 24.0, 0.34, 0.24))
+                    12 -> {
+                        hits.add(DrumHit(t, 80.0, 52.0, 11.5, 0.48, 0.10))
+                        onBell(0.85)
+                    }
+                    14 -> hits.add(DrumHit(t, 242.0, 52.0, 22.0, 0.38, 0.28, rimFreq = 480.0))
+                    15 -> if (bar % 2 == 1) hits.add(DrumHit(t, 212.0, 40.0, 26.0, 0.30, 0.24))
+                }
+            }
+
+            "boliyan" -> {
+                when (step) {
+                    0 -> hits.add(DrumHit(t, 84.0, 58.0, 10.5, 0.48, 0.08, rimFreq = 200.0))
+                    3 -> {
+                        hits.add(DrumHit(t, 280.0, 35.0, 32.0, 0.16, 0.32))
+                        onBell(0.50)
+                    }
+                    4 -> hits.add(DrumHit(t, 162.0, 42.0, 18.0, 0.34, 0.16))
+                    6 -> hits.add(DrumHit(t, 305.0, 30.0, 34.0, 0.18, 0.34))
+                    8 -> hits.add(DrumHit(t, 86.0, 54.0, 11.0, 0.44, 0.08))
+                    11 -> {
+                        hits.add(DrumHit(t, 285.0, 32.0, 32.0, 0.16, 0.30))
+                        onBell(0.55)
+                    }
+                    12 -> hits.add(DrumHit(t, 168.0, 46.0, 18.0, 0.36, 0.18))
+                    14 -> hits.add(DrumHit(t, 312.0, 28.0, 36.0, 0.20, 0.36))
+                }
+            }
+
+            "punjab_folk" -> {
+                when (step) {
+                    0 -> hits.add(DrumHit(t, 86.0, 52.0, 10.5, 0.42, 0.07))
+                    4 -> {
+                        hits.add(DrumHit(t, 168.0, 40.0, 19.0, 0.28, 0.15))
+                        onBell(0.45)
+                    }
+                    6 -> hits.add(DrumHit(t, 196.0, 36.0, 22.0, 0.22, 0.14))
+                    8 -> hits.add(DrumHit(t, 88.0, 48.0, 11.0, 0.38, 0.07))
+                    12 -> {
+                        hits.add(DrumHit(t, 174.0, 44.0, 18.0, 0.30, 0.16))
+                        onBell(0.55)
+                    }
+                    14 -> hits.add(DrumHit(t, 210.0, 38.0, 22.0, 0.24, 0.16))
                 }
             }
 

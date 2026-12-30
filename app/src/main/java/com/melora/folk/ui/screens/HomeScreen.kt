@@ -106,6 +106,7 @@ fun HomeScreen(
     onOpenExplore: () -> Unit,
     onOpenQuiz: () -> Unit,
     onOpenTamilNadu: () -> Unit,
+    onOpenPunjab: () -> Unit,
     contentBottomPadding: PaddingValues
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -246,11 +247,13 @@ fun HomeScreen(
                     onToggleFavorite = onToggleFavorite,
                     onSelectState = { state ->
                         searchQuery = ""
-                        if (state.stateName.equals("Tamil Nadu", ignoreCase = true)) {
-                            onOpenTamilNadu()
-                        } else {
-                            selectedCategoryId = null
-                            selectedRegion = state.region
+                        when {
+                            state.stateName.equals("Tamil Nadu", ignoreCase = true) -> onOpenTamilNadu()
+                            state.stateName.equals("Punjab", ignoreCase = true) -> onOpenPunjab()
+                            else -> {
+                                selectedCategoryId = null
+                                selectedRegion = state.region
+                            }
                         }
                     },
                     onSelectInstrument = onSelectInstrument,
@@ -528,6 +531,82 @@ fun HomeScreen(
             }
         }
 
+        // 3c. Dedicated Punjab Folk Music Spotlight Card
+        item {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .clickable(onClick = onOpenPunjab),
+                shape = RoundedCornerShape(24.dp),
+                color = VelvetNight,
+                border = BorderStroke(1.3.dp, AntiqueGold.copy(alpha = 0.72f)),
+                shadowElevation = 8.dp
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(172.dp)
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.photo_punjab_dhol_perf),
+                        contentDescription = "Punjab folk music Dhol live performance",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        VelvetNight.copy(alpha = 0.94f),
+                                        VelvetNight.copy(alpha = 0.72f),
+                                        VelvetNight.copy(alpha = 0.25f)
+                                    )
+                                )
+                            )
+                    )
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .padding(18.dp)
+                            .fillMaxWidth(0.72f)
+                    ) {
+                        GoldBadge(text = "SPECIAL SECTION", onDark = true)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "Punjab\nFolk Music",
+                            style = MaterialTheme.typography.headlineMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                lineHeight = 25.sp
+                            ),
+                            color = InkOnDark
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = "Bhangra • Boliyan • Punjabi Folk Songs with culture & live Dhol",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ChampagneGold
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = BrightGold
+                        ) {
+                            Text(
+                                text = "Open Section →",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = VelvetNight,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // 4. Popular States (Realistic Photo Cards)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -548,13 +627,15 @@ fun HomeScreen(
                             state = state,
                             selected = selectedRegion == state.region && selectedCategoryId == null,
                             onClick = {
-                                if (state.stateName.equals("Tamil Nadu", ignoreCase = true)) {
-                                    onOpenTamilNadu()
-                                } else {
-                                    selectedCategoryId = null
-                                    selectedRegion = if (selectedRegion == state.region) {
-                                        RegionFilter.ALL
-                                    } else state.region
+                                when {
+                                    state.stateName.equals("Tamil Nadu", ignoreCase = true) -> onOpenTamilNadu()
+                                    state.stateName.equals("Punjab", ignoreCase = true) -> onOpenPunjab()
+                                    else -> {
+                                        selectedCategoryId = null
+                                        selectedRegion = if (selectedRegion == state.region) {
+                                            RegionFilter.ALL
+                                        } else state.region
+                                    }
                                 }
                             }
                         )

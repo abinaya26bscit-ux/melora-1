@@ -10,6 +10,8 @@ import com.melora.folk.model.FolkTrack
 import com.melora.folk.model.FolkTradition
 import com.melora.folk.model.InstrumentFamily
 import com.melora.folk.model.PopularState
+import com.melora.folk.model.PunjabGenreInfo
+import com.melora.folk.model.PunjabStyleFilter
 import com.melora.folk.model.QuizQuestion
 import com.melora.folk.model.RagaScale
 import com.melora.folk.model.RegionFilter
@@ -204,22 +206,60 @@ object FolkRepository {
         ),
         FolkTrack(
             id = "tr_punjab_harvest",
-            title = "Golden Wheat Jugni",
-            artist = "Doaba Folk Singers",
+            title = "Golden Wheat Bhangra",
+            artist = "Doaba Dhol Ensemble",
             state = "Punjab",
             region = RegionFilter.NORTH,
-            tradition = "Jugni & Bhangra",
+            tradition = "Bhangra",
             durationSec = 178,
-            bpm = 128,
+            bpm = 132,
             raga = RagaScale.KAFI,
             tala = TalaPattern.KEHERWA,
-            mood = "Energetic • Celebratory",
-            story = "Celebrating harvest abundance on Baisakhi and Lohri nights, double-flute algoza melodies soar over booming dhol swings and exuberant chimta rings.",
-            keyInstruments = listOf("Algoza", "Dhol", "Tumbi"),
+            mood = "Energetic • Harvest",
+            story = "Celebrating golden wheat harvests on Baisakhi across Punjab's fertile Doaba plains, thunderous Dhol 'Chaal' beats collide with snappy high-register Tumbi riffs and sparkling Chimta rings.",
+            keyInstruments = listOf("Dhol", "Tumbi", "Algoza", "Chimta"),
             melodyPattern = listOf(0, 2, 3, 5, 4, 3, 2, 3, 4, 2, 0),
             accentColor = AntiqueGold,
-            artworkRes = R.drawable.hero_folk_banner,
-            voiceType = "plucked"
+            artworkRes = R.drawable.photo_punjab_bhangra,
+            voiceType = "bhangra"
+        ),
+        FolkTrack(
+            id = "tr_punjab_boliyan",
+            title = "Teeyan Courtyard Boliyan",
+            artist = "Malwa Giddha Mandali",
+            state = "Punjab",
+            region = RegionFilter.NORTH,
+            tradition = "Boliyan & Giddha",
+            durationSec = 166,
+            bpm = 118,
+            raga = RagaScale.PAHADI,
+            tala = TalaPattern.KEHERWA,
+            mood = "Witty • Joyful",
+            story = "Sung in lively rhyming couplets during Teeyan monsoon fairs and weddings, Boliyan transforms everyday humor, sisterhood, and grace into rhythmic hand-clap circles led by swinging Dholki and paired Algoza flutes.",
+            keyInstruments = listOf("Dholki", "Hand Claps", "Algoza", "Chimta"),
+            melodyPattern = listOf(0, 2, 3, 4, 5, 4, 3, 2, 4, 3, 2, 0),
+            accentColor = TerracottaRose,
+            artworkRes = R.drawable.photo_punjab_boliyan,
+            voiceType = "boliyan"
+        ),
+        FolkTrack(
+            id = "tr_punjab_jugni",
+            title = "Jugni Night (Algoza Folk)",
+            artist = "Amritsar Folk Caravan",
+            state = "Punjab",
+            region = RegionFilter.NORTH,
+            tradition = "Punjabi Folk Songs",
+            durationSec = 194,
+            bpm = 104,
+            raga = RagaScale.KAFI,
+            tala = TalaPattern.DADRA,
+            mood = "Soulful • Poetic",
+            story = "Centuries-old narrative songs like Jugni and Mirza celebrate life's wandering spirit as a glowing firefly, woven over twin bamboo Algoza flutes (one drone, one agile melody) and warm earthen Dholki.",
+            keyInstruments = listOf("Algoza", "Tumbi", "Dholki", "Sarangi"),
+            melodyPattern = listOf(0, 1, 2, 3, 5, 4, 3, 2, 1, 2, 0),
+            accentColor = SaffronOchre,
+            artworkRes = R.drawable.photo_punjab_tumbi_algoza,
+            voiceType = "punjab_folk"
         ),
         FolkTrack(
             id = "tr_pandavani_tale",
@@ -1044,6 +1084,58 @@ object FolkRepository {
                 it.tradition.contains("Nadaswaram", ignoreCase = true) ||
                     it.tradition.contains("Traditional Folk", ignoreCase = true)
             }
+        }
+    }
+
+    val punjabGenres: List<PunjabGenreInfo> = listOf(
+        PunjabGenreInfo(
+            id = "pb_bhangra",
+            style = PunjabStyleFilter.BHANGRA,
+            title = "Bhangra",
+            punjabiSubtitle = "ਭੰਗੜਾ • Harvest Rhythm & Dhol Chaal",
+            era = "14th Century • Agrarian Punjab",
+            description = "Bursting with electric vitality, Bhangra celebrates the joy of ripe golden wheat harvests and community abundance. Powered by the booming double-headed Dhol's iconic swinging 'Chaal' beat and sharp high-register Tumbi riffs, it sets shoulders bouncing effortlessly.",
+            history = "Born among farmers in Punjab's Sialkot, Majha, and Doaba belts to herald Baisakhi every April, Bhangra evolved from open-field seasonal rejoicing into one of the world's most recognizable dance and music movements while keeping its Dhol heartbeat deeply sacred.",
+            instruments = listOf("Dhol", "Tumbi", "Algoza", "Chimta", "Sapp"),
+            culturalHighlight = "Known for exuberant leaps, rhythmic 'Chaal' bass-treble swings, and celebratory Baisakhi colors.",
+            photoRes = R.drawable.photo_punjab_bhangra,
+            accentColor = AntiqueGold
+        ),
+        PunjabGenreInfo(
+            id = "pb_boliyan",
+            style = PunjabStyleFilter.BOLIYAN,
+            title = "Boliyan & Giddha",
+            punjabiSubtitle = "ਬੋਲੀਆਂ ਤੇ ਗਿੱਧਾ • Rhyming Folk Couplets",
+            era = "Traditional Oral Poetry • Malwa & Majha",
+            description = "Boliyan are playful, sharp-witted, and deeply emotional rhyming couplets sung in Punjabi circles — most famously during Giddha dance. A lead singer launches a lyrical verse while the entire circle echoes in crisp synchronized claps (taaliyan) and joyous laughter.",
+            history = "Preserved across generations of Punjabi women gathering during Teeyan monsoon festivals, harvest evenings, and weddings, Boliyan acted as living folk journalism — expressing love, longing, family wit, satire, and pride in lyrical verse without written manuscripts.",
+            instruments = listOf("Synchronized Claps (Taaliyan)", "Dholki", "Ghungroo", "Chimta"),
+            culturalHighlight = "Interactive call-and-response poetry weaving humor, resilience, and soaring collective rhythm.",
+            photoRes = R.drawable.photo_punjab_boliyan,
+            accentColor = TerracottaRose
+        ),
+        PunjabGenreInfo(
+            id = "pb_folk",
+            style = PunjabStyleFilter.FOLK,
+            title = "Punjabi Folk Songs",
+            punjabiSubtitle = "ਲੋਕ ਗੀਤ • Jugni, Heer & Algoza Ballads",
+            era = "Timeless Heritage of Five Rivers",
+            description = "From mystic wandering tales of Jugni to timeless romances like Heer-Ranjha and Sohni-Mahiwal, traditional Punjabi folk songs balance soaring pastoral melody with raw storytelling accompanied by twin bamboo Algoza flutes, Tumbi, and Dholki.",
+            history = "Shaped by Sufi saints, village bards (Dhadis and Mirasis), and agrarian poets across the land of five rivers, Punjabi Lok Geet capture every chapter of life — birth songs, wedding sithniyan, monsoon ballads, and spiritual hymns echoing across twilight plains.",
+            instruments = listOf("Algoza (Double Flute)", "Tumbi", "Dholki", "Sarangi", "Dhad"),
+            culturalHighlight = "Paired bamboo flutes create a continuous golden drone beneath agile, expressive folk phrases.",
+            photoRes = R.drawable.photo_punjab_tumbi_algoza,
+            accentColor = SaffronOchre
+        )
+    )
+
+    fun punjabTracks(style: PunjabStyleFilter = PunjabStyleFilter.ALL): List<FolkTrack> {
+        val pbTracks = tracks.filter { it.state.equals("Punjab", ignoreCase = true) }
+        return when (style) {
+            PunjabStyleFilter.ALL -> pbTracks
+            PunjabStyleFilter.BHANGRA -> pbTracks.filter { it.tradition.contains("Bhangra", ignoreCase = true) }
+            PunjabStyleFilter.BOLIYAN -> pbTracks.filter { it.tradition.contains("Boliyan", ignoreCase = true) }
+            PunjabStyleFilter.FOLK -> pbTracks.filter { it.tradition.contains("Folk Songs", ignoreCase = true) }
         }
     }
 
